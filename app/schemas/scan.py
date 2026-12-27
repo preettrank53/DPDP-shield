@@ -19,4 +19,5 @@ class ScanResponse(BaseModel):
     original_length: int
     detected_types: list[str]
     detection_count: int
+    masked_text: str
     message: str

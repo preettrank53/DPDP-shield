@@ -16,7 +16,7 @@ _UPI_HANDLES = (
 _UPI_PATTERN = re.compile(
     r"(?<![A-Za-z0-9._@-])[A-Za-z0-9]+(?:[._-][A-Za-z0-9]+)*@(?:"
     + "|".join(_UPI_HANDLES)
-    + r")(?![A-Za-z0-9._@-])",
+    + r")(?![A-Za-z0-9_@-])(?!\.[A-Za-z0-9])",
     re.IGNORECASE,
 )
 

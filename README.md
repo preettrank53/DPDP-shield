@@ -12,13 +12,14 @@ DPDP Shield is a safety tool that checks messages for personal information befor
   - **UPI IDs** (for example, `preet@okaxis` or `9876543210@ybl`, using a small starter list of common UPI handles)
   - **Bank account number candidates** (9–18 digit numbers placed near words like `bank account`, `account no`, `a/c`, or `khata`)
 - Tells you which types were found and how many were found (after resolving overlapping matches, such as preferring a bank account match over a bare Aadhaar match on the same digits, or a full UPI ID over a phone number inside it).
-- Never sends your original message or matched values back in the reply.
+- Hides (masks) all detected values by replacing them with placeholders like `[PAN_1]`, `[AADHAAR_1]`, `[PHONE_1]`, `[UPI_1]`, and `[BANK_ACCOUNT_1]` (numbered separately for each type when multiple values appear).
+- Returns `masked_text` instead of your original message, and never sends matched personal values back in the reply.
 
-*Note: All five detectors use pattern and nearby-word rules—they do not guarantee 100% accuracy and do not verify whether any ID, phone number, UPI ID, or bank account is real. For example, a bare 12-digit number without bank context (like an order ID) may still look like an Aadhaar number, the UPI detector uses a limited starter list of handles, and bank account detection depends on nearby words. Hiding/masking personal details and connecting to an AI are coming next.*
+*Note: Masking only hides what our five pattern and context detectors find—it does not guarantee that every possible personal detail has been removed, and it does not verify whether any ID or account is real. Connecting to an AI service and production deployment are not built yet.*
 
 ## Project Folders
 
-- `app/` — The main code that receives messages and checks them.
+- `app/` — The main code that receives messages, detects personal details, and masks them.
 - `tests/` — Automatic checks to make sure everything works properly.
 
 ## How to Run It on Your Computer

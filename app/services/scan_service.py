@@ -5,6 +5,7 @@ from app.detectors.bank_account_detector import find_bank_account_candidates
 from app.detectors.pan_detector import find_pan_candidates
 from app.detectors.phone_detector import find_phone_candidates
 from app.detectors.upi_detector import find_upi_candidates
+from app.masking.masker import mask_text
 from app.schemas.scan import ScanResponse
 
 
@@ -40,8 +41,10 @@ def process_scan(text: str) -> ScanResponse:
         ("BANK_ACCOUNT", bank_matches),
     ]
 
+    all_detections = [match for _, matches in detector_results for match in matches]
+    masked_text = mask_text(text, all_detections)
     detected_types = [label for label, matches in detector_results if matches]
-    detection_count = sum(len(matches) for _, matches in detector_results)
+    detection_count = len(all_detections)
 
     # Never send the user's text or detected values back
     return ScanResponse(
@@ -50,5 +53,6 @@ def process_scan(text: str) -> ScanResponse:
         original_length=len(text),
         detected_types=detected_types,
         detection_count=detection_count,
+        masked_text=masked_text,
         message="Input validated and accepted for scanning.",
     )

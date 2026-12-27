@@ -250,3 +250,89 @@ def test_scan_api_counts_multiple_of_same_type_but_lists_type_once():
     assert "QWERT1234Z" not in response.text
     assert "ABCDE1234F" not in response.text
     assert "9876543210" not in response.text
+
+
+def test_scan_api_masks_pan():
+    response = client.post("/v1/scan", json={"text": "My PAN is QWERT1234Z."})
+    assert response.status_code == 200
+    data = response.json()
+    assert data["masked_text"] == "My PAN is [PAN_1]."
+    assert "QWERT1234Z" not in response.text
+
+
+def test_scan_api_masks_aadhaar():
+    response = client.post("/v1/scan", json={"text": "My Aadhaar is 1234 5678 9012."})
+    assert response.status_code == 200
+    data = response.json()
+    assert data["masked_text"] == "My Aadhaar is [AADHAAR_1]."
+    assert "1234 5678 9012" not in response.text
+
+
+def test_scan_api_masks_phone():
+    response = client.post("/v1/scan", json={"text": "Call +91 98765 43210."})
+    assert response.status_code == 200
+    data = response.json()
+    assert data["masked_text"] == "Call [PHONE_1]."
+    assert "98765" not in response.text
+
+
+def test_scan_api_masks_upi():
+    response = client.post("/v1/scan", json={"text": "UPI is preet@okaxis."})
+    assert response.status_code == 200
+    data = response.json()
+    assert data["masked_text"] == "UPI is [UPI_1]."
+    assert "preet@okaxis" not in response.text
+
+
+def test_scan_api_masks_bank_account():
+    response = client.post(
+        "/v1/scan",
+        json={"text": "My bank account number is 123456789012."},
+    )
+    assert response.status_code == 200
+    data = response.json()
+    assert data["masked_text"] == "My bank account number is [BANK_ACCOUNT_1]."
+    assert "123456789012" not in response.text
+
+
+def test_scan_api_masks_all_five_types_in_one_message():
+    response = client.post(
+        "/v1/scan",
+        json={
+            "text": (
+                "My PAN is QWERT1234Z, Aadhaar is 1234 5678 9012, phone is 9876543210, "
+                "UPI is preet@okaxis and bank account is 12345678901."
+            )
+        },
+    )
+    assert response.status_code == 200
+    data = response.json()
+    assert data["masked_text"] == (
+        "My PAN is [PAN_1], Aadhaar is [AADHAAR_1], phone is [PHONE_1], "
+        "UPI is [UPI_1] and bank account is [BANK_ACCOUNT_1]."
+    )
+    assert "QWERT1234Z" not in response.text
+    assert "1234 5678 9012" not in response.text
+    assert "9876543210" not in response.text
+    assert "preet@okaxis" not in response.text
+    assert "12345678901" not in response.text
+
+
+def test_scan_api_masks_multiple_values_with_separate_placeholders():
+    response = client.post(
+        "/v1/scan",
+        json={"text": "First PAN QWERT1234Z, second PAN ABCDE1234F, phone 9876543210."},
+    )
+    assert response.status_code == 200
+    data = response.json()
+    assert data["masked_text"] == "First PAN [PAN_1], second PAN [PAN_2], phone [PHONE_1]."
+    assert "QWERT1234Z" not in response.text
+    assert "ABCDE1234F" not in response.text
+    assert "9876543210" not in response.text
+
+
+def test_scan_api_leaves_ordinary_text_unchanged():
+    text = "Hello, how are you? I need help with my account."
+    response = client.post("/v1/scan", json={"text": text})
+    assert response.status_code == 200
+    assert response.json()["masked_text"] == text
