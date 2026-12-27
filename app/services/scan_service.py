@@ -6,6 +6,7 @@ from app.detectors.pan_detector import find_pan_candidates
 from app.detectors.phone_detector import find_phone_candidates
 from app.detectors.upi_detector import find_upi_candidates
 from app.masking.masker import mask_text
+from app.safety.output_validator import MaskValidationError, validate_masked_output
 from app.schemas.scan import ScanResponse
 
 
@@ -44,7 +45,13 @@ def process_scan(text: str) -> ScanResponse:
     ]
 
     all_detections = [match for _, matches in detector_results for match in matches]
-    masked_text = mask_text(text, all_detections)
+
+    try:
+        masked_text = mask_text(text, all_detections)
+        validate_masked_output(text, all_detections, masked_text)
+    except (ValueError, MaskValidationError) as exc:
+        raise MaskValidationError("Masking safety check failed") from exc
+
     detected_types = [label for label, matches in detector_results if matches]
     detection_count = len(all_detections)
 
@@ -58,3 +65,8 @@ def process_scan(text: str) -> ScanResponse:
         masked_text=masked_text,
         message="Input validated and accepted for scanning.",
     )
+
+
+def prepare_ai_input(text: str) -> str:
+    # Future AI callers must use this boundary so only validated masked text is sent forward
+    return process_scan(text).masked_text

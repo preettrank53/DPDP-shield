@@ -336,3 +336,21 @@ def test_scan_api_leaves_ordinary_text_unchanged():
     response = client.post("/v1/scan", json={"text": text})
     assert response.status_code == 200
     assert response.json()["masked_text"] == text
+
+
+def test_scan_api_returns_generic_error_when_safety_validation_fails(monkeypatch):
+    def fail_validation(_original_text: str, _detections: list, _masked_text: str) -> None:
+        from app.safety.output_validator import MaskValidationError
+
+        raise MaskValidationError("Simulated safety failure")
+
+    monkeypatch.setattr("app.services.scan_service.validate_masked_output", fail_validation)
+    secret_text = "My PAN is QWERT1234Z and phone is 9876543210."
+    response = client.post("/v1/scan", json={"text": secret_text})
+
+    assert response.status_code == 500
+    assert response.json() == {"detail": "Unable to safely process request."}
+    assert secret_text not in response.text
+    assert "QWERT1234Z" not in response.text
+    assert "9876543210" not in response.text
+    assert "Simulated safety failure" not in response.text
