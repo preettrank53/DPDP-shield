@@ -23,14 +23,16 @@ def process_scan(text: str) -> ScanResponse:
     upi_matches = find_upi_candidates(text)
     bank_matches = find_bank_account_candidates(text)
 
-    # Prefer context-backed BANK_ACCOUNT and full UPI IDs over overlapping bare number matches
-    aadhaar_matches = [
-        m for m in find_aadhaar_candidates(text) if not _has_overlap(m, bank_matches)
-    ]
+    # Prefer context-backed BANK_ACCOUNT, full UPI IDs, and 91-prefixed PHONE over bare AADHAAR
     phone_matches = [
         m
         for m in find_phone_candidates(text)
         if not _has_overlap(m, bank_matches + upi_matches)
+    ]
+    aadhaar_matches = [
+        m
+        for m in find_aadhaar_candidates(text)
+        if not _has_overlap(m, bank_matches + phone_matches)
     ]
 
     detector_results = [

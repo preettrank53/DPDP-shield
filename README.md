@@ -13,6 +13,7 @@ DPDP Shield is a safety tool that checks messages for personal information befor
   - **Bank account number candidates** (9–18 digit numbers placed near words like `bank account`, `account no`, `a/c`, or `khata`)
 - Tells you which types were found and how many were found (after resolving overlapping matches, such as preferring a bank account match over a bare Aadhaar match on the same digits, or a full UPI ID over a phone number inside it).
 - Hides (masks) all detected values by replacing them with placeholders like `[PAN_1]`, `[AADHAAR_1]`, `[PHONE_1]`, `[UPI_1]`, and `[BANK_ACCOUNT_1]` (numbered separately for each type when multiple values appear).
+- Tested against messy Hinglish, multiple values, repeated values, punctuation/spacing variations, Unicode (Hindi Devanagari) text, and a 500-message synthetic English/Hinglish test set.
 - Returns `masked_text` instead of your original message, and never sends matched personal values back in the reply.
 
 *Note: Masking only hides what our five pattern and context detectors find—it does not guarantee that every possible personal detail has been removed, and it does not verify whether any ID or account is real. Connecting to an AI service and production deployment are not built yet.*
