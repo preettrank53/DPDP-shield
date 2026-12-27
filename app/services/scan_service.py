@@ -67,6 +67,6 @@ def process_scan(text: str) -> ScanResponse:
     )
 
 
-def prepare_ai_input(text: str) -> str:
-    # Future AI callers must use this boundary so only validated masked text is sent forward
-    return process_scan(text).masked_text
+def prepare_ai_input(scan_result: ScanResponse) -> str:
+    # Extract only validated masked_text so callers cannot pass raw user text directly
+    return scan_result.masked_text

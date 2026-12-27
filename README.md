@@ -15,9 +15,10 @@ DPDP Shield is a safety tool that checks messages for personal information befor
 - Hides (masks) all detected values by replacing them with placeholders like `[PAN_1]`, `[AADHAAR_1]`, `[PHONE_1]`, `[UPI_1]`, and `[BANK_ACCOUNT_1]` (numbered separately for each type when multiple values appear).
 - Runs a **privacy safety gate** on the masked text before returning it—if a known detected value still appears, a placeholder is missing, or positions are invalid, the request is rejected with a generic error instead of returning the original text.
 - Tested against messy Hinglish, multiple values, repeated values, punctuation/spacing variations, Unicode (Hindi Devanagari) text, and a 500-message synthetic English/Hinglish test set.
+- Includes a chat service (`app/services/chat_service.py`) and a mock AI provider (`app/providers/mock_provider.py`) for local testing—ensuring only validated masked text is passed to the provider.
 - Returns `masked_text` instead of your original message, and never sends matched personal values back in the reply.
 
-*Note: Masking and the safety gate only check what our five pattern and context detectors find—they do not guarantee that every possible personal detail has been removed, and they do not verify whether any ID or account is real. AI integration and production deployment are not implemented yet.*
+*Note: Masking and the safety gate only check what our five pattern and context detectors find—they do not guarantee that every possible personal detail has been removed, and they do not verify whether any ID or account is real. A mock provider is used for testing right now; real AI provider integration and production deployment are not complete yet.*
 
 ## Project Folders
 
