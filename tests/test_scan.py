@@ -86,3 +86,66 @@ def test_scan_reports_zero_detections_when_no_pan():
     data = response.json()
     assert data["detected_types"] == []
     assert data["detection_count"] == 0
+
+
+def test_scan_reports_aadhaar_detection():
+    response = client.post("/v1/scan", json={"text": "My Aadhaar is 1234 5678 9012"})
+
+    assert response.status_code == 200
+    data = response.json()
+    assert data["detected_types"] == ["AADHAAR"]
+    assert data["detection_count"] == 1
+    assert "1234 5678 9012" not in response.text
+
+
+def test_scan_reports_phone_detection():
+    response = client.post("/v1/scan", json={"text": "Call +91 98765 43210"})
+
+    assert response.status_code == 200
+    data = response.json()
+    assert data["detected_types"] == ["PHONE"]
+    assert data["detection_count"] == 1
+    assert "98765" not in response.text
+
+
+def test_scan_reports_pan_and_aadhaar_together():
+    response = client.post(
+        "/v1/scan",
+        json={"text": "PAN QWERT1234Z and Aadhaar 123456789012"},
+    )
+
+    assert response.status_code == 200
+    data = response.json()
+    assert data["detected_types"] == ["PAN", "AADHAAR"]
+    assert data["detection_count"] == 2
+    assert "QWERT1234Z" not in response.text
+    assert "123456789012" not in response.text
+
+
+def test_scan_reports_pan_and_phone_together():
+    response = client.post(
+        "/v1/scan",
+        json={"text": "My PAN is QWERT1234Z and my phone is 9876543210"},
+    )
+
+    assert response.status_code == 200
+    data = response.json()
+    assert data["detected_types"] == ["PAN", "PHONE"]
+    assert data["detection_count"] == 2
+    assert "QWERT1234Z" not in response.text
+    assert "9876543210" not in response.text
+
+
+def test_scan_reports_all_three_types_together():
+    response = client.post(
+        "/v1/scan",
+        json={"text": "PAN QWERT1234Z, Aadhaar 1234-5678-9012, Phone 09876543210"},
+    )
+
+    assert response.status_code == 200
+    data = response.json()
+    assert data["detected_types"] == ["PAN", "AADHAAR", "PHONE"]
+    assert data["detection_count"] == 3
+    assert "QWERT1234Z" not in response.text
+    assert "1234-5678-9012" not in response.text
+    assert "09876543210" not in response.text

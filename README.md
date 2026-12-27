@@ -5,11 +5,13 @@ DPDP Shield is a safety tool that checks messages for personal information befor
 ## What It Does Right Now
 
 - Checks that the message you send is not empty or too long.
-- Looks for PAN-shaped numbers in your message (for example, `QWERT1234Z`).
-- Tells you how many PAN-shaped numbers were found.
-- Never sends your original message or PAN number back in the reply.
+- Looks for **PAN** patterns (for example, `QWERT1234Z`).
+- Looks for **Aadhaar** patterns (for example, `123456789012`, `1234 5678 9012`, or `1234-5678-9012`).
+- Looks for **Indian mobile number** patterns (for example, `9876543210`, `+91 98765 43210`, `98765-43210`, or `09876543210`).
+- Tells you which types were found and how many were found.
+- Never sends your original message or matched numbers back in the reply.
 
-*Note: This only checks if text looks like a PAN number. It does not check if a PAN is real. Hiding personal details, checking other IDs (like Aadhaar or phone numbers), and connecting to an AI are coming next.*
+*Note: This only checks if text matches a format. It does not check if a number is real or belongs to someone. UPI ID and bank account checks, hiding personal details, and connecting to an AI are coming next.*
 
 ## Project Folders
 
