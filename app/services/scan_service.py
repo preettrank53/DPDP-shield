@@ -8,20 +8,35 @@ from app.detectors.upi_detector import find_upi_candidates
 from app.schemas.scan import ScanResponse
 
 
-def process_scan(text: str) -> ScanResponse:
-    bank_matches = find_bank_account_candidates(text)
-    bank_spans = {(m["start"], m["end"]) for m in bank_matches}
+def _has_overlap(candidate: dict[str, int | str], higher_priority: list[dict[str, int | str]]) -> bool:
+    c_start = int(candidate["start"])
+    c_end = int(candidate["end"])
+    return any(
+        c_start < int(other["end"]) and int(other["start"]) < c_end
+        for other in higher_priority
+    )
 
-    # Prefer context-backed BANK_ACCOUNT over bare AADHAAR on the same digits
+
+def process_scan(text: str) -> ScanResponse:
+    pan_matches = find_pan_candidates(text)
+    upi_matches = find_upi_candidates(text)
+    bank_matches = find_bank_account_candidates(text)
+
+    # Prefer context-backed BANK_ACCOUNT and full UPI IDs over overlapping bare number matches
     aadhaar_matches = [
-        m for m in find_aadhaar_candidates(text) if (m["start"], m["end"]) not in bank_spans
+        m for m in find_aadhaar_candidates(text) if not _has_overlap(m, bank_matches)
+    ]
+    phone_matches = [
+        m
+        for m in find_phone_candidates(text)
+        if not _has_overlap(m, bank_matches + upi_matches)
     ]
 
     detector_results = [
-        ("PAN", find_pan_candidates(text)),
+        ("PAN", pan_matches),
         ("AADHAAR", aadhaar_matches),
-        ("PHONE", find_phone_candidates(text)),
-        ("UPI", find_upi_candidates(text)),
+        ("PHONE", phone_matches),
+        ("UPI", upi_matches),
         ("BANK_ACCOUNT", bank_matches),
     ]
 

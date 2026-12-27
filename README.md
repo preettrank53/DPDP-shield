@@ -11,10 +11,10 @@ DPDP Shield is a safety tool that checks messages for personal information befor
   - **Indian mobile numbers** (for example, `9876543210`, `+91 98765 43210`, or `09876543210`)
   - **UPI IDs** (for example, `preet@okaxis` or `9876543210@ybl`, using a small starter list of common UPI handles)
   - **Bank account number candidates** (9–18 digit numbers placed near words like `bank account`, `account no`, `a/c`, or `khata`)
-- Tells you which types were found and how many were found.
+- Tells you which types were found and how many were found (after resolving overlapping matches, such as preferring a bank account match over a bare Aadhaar match on the same digits, or a full UPI ID over a phone number inside it).
 - Never sends your original message or matched values back in the reply.
 
-*Note: Detection uses patterns and nearby context words—it does not verify whether any ID, phone number, UPI ID, or bank account is real. The UPI detector uses a limited starter list of handles, and bank account detection depends on nearby words so it can miss numbers without context. Hiding personal details and connecting to an AI are coming next.*
+*Note: All five detectors use pattern and nearby-word rules—they do not guarantee 100% accuracy and do not verify whether any ID, phone number, UPI ID, or bank account is real. For example, a bare 12-digit number without bank context (like an order ID) may still look like an Aadhaar number, the UPI detector uses a limited starter list of handles, and bank account detection depends on nearby words. Hiding/masking personal details and connecting to an AI are coming next.*
 
 ## Project Folders
 

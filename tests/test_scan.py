@@ -222,3 +222,31 @@ def test_scan_reports_all_five_types_together():
     assert "98765" not in response.text
     assert "preet@okaxis" not in response.text
     assert "12345678901234" not in response.text
+
+
+def test_scan_api_deduplicates_bank_account_and_aadhaar_overlap():
+    response = client.post(
+        "/v1/scan",
+        json={"text": "My bank account number is 123456789012"},
+    )
+
+    assert response.status_code == 200
+    data = response.json()
+    assert data["detected_types"] == ["BANK_ACCOUNT"]
+    assert data["detection_count"] == 1
+    assert "123456789012" not in response.text
+
+
+def test_scan_api_counts_multiple_of_same_type_but_lists_type_once():
+    response = client.post(
+        "/v1/scan",
+        json={"text": "PAN QWERT1234Z and second PAN ABCDE1234F, phone 9876543210"},
+    )
+
+    assert response.status_code == 200
+    data = response.json()
+    assert data["detected_types"] == ["PAN", "PHONE"]
+    assert data["detection_count"] == 3
+    assert "QWERT1234Z" not in response.text
+    assert "ABCDE1234F" not in response.text
+    assert "9876543210" not in response.text
