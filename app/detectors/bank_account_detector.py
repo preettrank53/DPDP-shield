@@ -89,6 +89,11 @@ def find_bank_account_candidates_with_reasons(text: str) -> list[dict[str, int |
             remaining_lines = 2
             continue
 
+        if _NEGATIVE_CONTEXT_PATTERN.search(line) and not _NUMBER_PATTERN.search(line):
+            active_reason = None
+            remaining_lines = 0
+            continue
+
         if active_reason and remaining_lines > 0:
             line_numbers = [
                 m

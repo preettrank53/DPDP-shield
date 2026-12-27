@@ -38,6 +38,7 @@ def _window_before(line: str, pos: int, size: int = 35) -> str:
 def find_aadhaar_candidates_with_reasons(text: str) -> list[dict[str, int | str]]:
     results: list[dict[str, int | str]] = []
     aadhaar_context_lines = 0
+    negative_context_lines = 0
 
     for line_match in _LINE_PATTERN.finditer(text):
         line_raw = line_match.group(0)
@@ -47,9 +48,10 @@ def find_aadhaar_candidates_with_reasons(text: str) -> list[dict[str, int | str]
         line_start = line_match.start()
         line = line_raw.rstrip("\r\n")
 
-        # Blank line ends any multi-line Aadhaar context
+        # Blank line ends any multi-line Aadhaar or negative label context
         if not line.strip():
             aadhaar_context_lines = 0
+            negative_context_lines = 0
             continue
 
         line_numbers = list(_AADHAAR_NUMBER_PATTERN.finditer(line))
@@ -57,11 +59,14 @@ def find_aadhaar_candidates_with_reasons(text: str) -> list[dict[str, int | str]
         if not line_numbers:
             if _MULTI_LINE_AADHAAR_LABEL_PATTERN.search(line):
                 aadhaar_context_lines = 2
-            elif aadhaar_context_lines > 0:
-                if _NEGATIVE_CONTEXT_PATTERN.search(line):
-                    aadhaar_context_lines = 0
-                else:
+                negative_context_lines = 0
+            elif _NEGATIVE_CONTEXT_PATTERN.search(line):
+                aadhaar_context_lines = 0
+                negative_context_lines = 1
+            else:
+                if aadhaar_context_lines > 0:
                     aadhaar_context_lines -= 1
+                negative_context_lines = 0
             continue
 
         for m in line_numbers:
@@ -76,7 +81,7 @@ def find_aadhaar_candidates_with_reasons(text: str) -> list[dict[str, int | str]
                         "reason": "Explicit Aadhaar label",
                     }
                 )
-            elif _NEGATIVE_CONTEXT_PATTERN.search(window):
+            elif _NEGATIVE_CONTEXT_PATTERN.search(window) or negative_context_lines > 0:
                 # Clearly labelled as reference/order/transaction/account/phone; skip
                 continue
             elif aadhaar_context_lines > 0:
@@ -102,6 +107,7 @@ def find_aadhaar_candidates_with_reasons(text: str) -> list[dict[str, int | str]
 
         if aadhaar_context_lines > 0:
             aadhaar_context_lines -= 1
+        negative_context_lines = 0
 
     return results
 
