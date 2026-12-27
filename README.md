@@ -1,55 +1,64 @@
 # DPDP Shield
 
-DPDP Shield is a safety tool that checks messages for personal information before they are shared with an AI.
+**DPDP Shield** is an Indian personal data detection and masking tool built with Python and FastAPI. It scans customer support messages in English, Hinglish, and Hindi, explains why each sensitive value was detected, masks those values with numbered placeholders, and verifies the output with a fail-closed safety check before the text is shared with another service.
 
-## What It Does Right Now
+**Note:** DPDP Shield is a detection and masking tool—it does **not** generate customer-facing AI replies or act as a chatbot.
 
-- Checks that the message you send is not empty or too long.
-- Looks for five types of personal details using patterns and nearby words:
-  - **PAN** (for example, `QWERT1234Z`)
-  - **Aadhaar** (context-supported `AADHAAR` when near labels like `Aadhaar`, `Aadhar`, `UID`, or `आधार`; bare 12-digit numbers without context are flagged as `POSSIBLE_AADHAAR` for review and still masked, while clearly labelled `Reference Number`, `Order ID`, or `Transaction ID` values are ignored)
-  - **Indian mobile numbers** (for example, `9876543210`, `+91 98765 43210`, or `09876543210`)
-  - **UPI IDs** (for example, `preet@okaxis` or `9876543210@ybl`, using a small starter list of common UPI handles)
-  - **Bank account number candidates** (9–18 digit numbers using same-line and multi-line context—such as `Account Details:` or `Account Number:` followed by a number on the next line—while ignoring weak clues like a bank name alone or unrelated labels like `Reference Number`, `Order ID`, or `Phone`)
-- Tells you which types were found and how many were found (after resolving overlapping matches, such as preferring a bank account match over a bare Aadhaar match on the same digits, or a full UPI ID over a phone number inside it).
-- Hides (masks) all detected values by replacing them with placeholders like `[PAN_1]`, `[AADHAAR_1]`, `[PHONE_1]`, `[UPI_1]`, and `[BANK_ACCOUNT_1]` (numbered separately for each type when multiple values appear).
-- Provides consistent detection explanations (`detections`) across all five types, classifying each match as `context_supported` (clear field label nearby or on the previous line), `format_match` (specific format without an explicit label), or `needs_review` (ambiguous 12-digit number).
-- Supports multi-line customer messages (English, Hinglish, and Hindi) while stopping field context at blank lines or unrelated labels like `Reference Number`.
-- Runs a **privacy safety gate** on the masked text before returning it—if a known detected value still appears, a placeholder is missing, or positions are invalid, the request is rejected with a generic error instead of returning the original text.
-- Tested against messy Hinglish, multiple values, repeated values, punctuation/spacing variations, Unicode (Hindi Devanagari) text, and a 500-message synthetic English/Hinglish test set.
-- Includes a chat service (`app/services/chat_service.py`) and a mock AI provider (`app/providers/mock_provider.py`) for local testing—ensuring only validated masked text is passed to the provider.
-- Returns `masked_text` instead of your original message, and never sends matched personal values back in the reply.
+## What Problem It Solves
 
-*Note: Masking and the safety gate only check what our five pattern and context detectors find—they do not guarantee that every possible personal detail has been removed, and they do not verify whether any ID or account is real. A mock provider is used for testing right now; real AI provider integration and production deployment are not complete yet.*
+Customer support messages often contain sensitive Indian identifiers (PAN, Aadhaar, mobile numbers, UPI IDs, and bank account numbers). Forwarding raw messages to external services exposes personal data unnecessarily. DPDP Shield helps minimise that exposure by detecting and masking supported values first.
 
-## Project Folders
+## Features
 
-- `app/` — The main code that receives messages, detects personal details, and masks them.
-- `tests/` — Automatic checks to make sure everything works properly.
+- **Five Indian PII Detectors:**
+  - **PAN** (`[PAN_1]`)
+  - **Aadhaar** (`[AADHAAR_1]` when supported by Aadhaar labels; `[POSSIBLE_AADHAAR_1]` when an unlabelled 12-digit number needs review; clearly labelled `Reference Number`, `Order ID`, or `Transaction ID` values are ignored)
+  - **Indian Mobile Numbers** (`[PHONE_1]`, supporting `+91`, `91`, `0`, spaces, and hyphens)
+  - **UPI IDs** (`[UPI_1]`, using a starter list of common UPI handles while ignoring ordinary email addresses)
+  - **Bank Account Candidates** (`[BANK_ACCOUNT_1]`, using same-line and multi-line context like `Account Details:` while ignoring weak clues like a bank name alone)
+- **Context-Aware Detection & Explanations:** Classifies each match as `context_supported`, `format_match`, or `needs_review` with a plain-English reason and no made-up accuracy percentages.
+- **Right-to-Left Masking:** Replaces detected spans with numbered placeholders without corrupting surrounding text, punctuation, or Hindi/Unicode characters.
+- **Privacy Safety Gate:** Verifies after masking that no detected original value remains and all expected placeholders are present; rejects unsafe output with a generic error.
+- **Simple HTML Scanner & Legal Evidence Pages:**
+  - `/` — Plain HTML/CSS/JS scanner to test messages, view the detection explanation table, and copy masked output.
+  - `/evidence` — Explains the DPDP Act, 2023 (Section 8), DPDP Rules, 2025 (Rule 6), and the phased commencement timeline (scheduled for 13 May 2027, checked 27 December 2026) with official PDF page exports and links.
 
-## How to Run It on Your Computer
+## Legal Inspiration and Limitations
+
+DPDP Shield is an educational engineering project inspired by India's Digital Personal Data Protection framework (Section 8 and Rule 6). It is **not** a legal compliance certification or legal advice. Pattern- and context-based detection cannot guarantee 100% recall on every real-world message, and does not verify whether any identifier is genuine.
+
+## How to Run Locally
 
 1. Open the project folder:
    ```powershell
    cd dpdp-shield
    ```
 
-2. Turn on the local Python environment:
+2. Activate the local virtual environment:
    ```powershell
    .\.venv\Scripts\Activate.ps1
    ```
 
-3. Install the required tools:
+3. Install dependencies:
    ```powershell
    python -m pip install -r requirements.txt
    ```
 
-4. Start the app:
+4. Start the server:
    ```powershell
    uvicorn app.main:app --reload
    ```
 
-5. Open these links in your browser:
-   - `http://127.0.0.1:8000/` — Welcome page
-   - `http://127.0.0.1:8000/health` — Checks if the app is running
-   - `http://127.0.0.1:8000/docs` — Test page where you can try sending messages
+5. Open in your browser:
+   - Scanner UI: `http://127.0.0.1:8000/`
+   - Legal Evidence Page: `http://127.0.0.1:8000/evidence`
+   - API Docs (Swagger UI): `http://127.0.0.1:8000/docs`
+   - Health Check: `http://127.0.0.1:8000/health`
+
+## Automated Tests
+
+Run all tests with:
+```powershell
+python -m pytest -v
+```
+The test suite covers all five detectors, multi-line context rules, masking, safety validation, web pages, and a 500-message synthetic English/Hinglish benchmark.

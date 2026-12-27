@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why DPDP Shield? — Legal Evidence and Architecture</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Why DPDP Shield?</h1>
+    <p class="subtitle">Problem motivation, official government sources, and engineering approach</p>
+
+    <nav>
+        <a href="/">Scanner</a>
+        <a href="/evidence">Why this project?</a>
+        <a href="/docs">API Docs</a>
+    </nav>
+
+    <div class="notice">
+        <strong>Disclaimer:</strong> DPDP Shield is an educational engineering project inspired by India's
+        Digital Personal Data Protection framework. It is not a legal compliance certification, legal advice,
+        or proof that an organisation complies with the DPDP Act.
+        <br><br>
+        The Act and Rules do not prescribe this exact software design or require these five identifier types to be
+        masked before every AI request. The project demonstrates one possible technical approach to privacy protection.
+    </div>
+
+    <h2>1. What problem are we trying to solve?</h2>
+    <p>
+        Customer support messages in India often contain sensitive identifiers such as PAN numbers, Aadhaar numbers,
+        mobile numbers, UPI IDs, and bank account numbers—frequently written in messy English or Hinglish.
+        When applications send those raw messages to external services or third-party AI APIs, personal data leaves
+        the organisation's boundary unnecessarily. DPDP Shield detects and masks supported identifiers before text is shared.
+    </p>
+
+    <h2>2. Official legal evidence</h2>
+    <p><strong>Legal status checked: 27 December 2026.</strong></p>
+
+    <h3>Evidence 1 — DPDP Act, 2023 (Section 8, printed page 10)</h3>
+    <p>
+        Official sources:
+        <a href="https://www.indiacode.nic.in/bitstream/123456789/22037/1/a2023-22.pdf#page=5" target="_blank" rel="noopener noreferrer">India Code PDF</a>
+        |
+        <a href="https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf#page=10" target="_blank" rel="noopener noreferrer">MeitY Official PDF</a>
+    </p>
+    <ul>
+        <li><strong>Section 8(1):</strong> Data Fiduciary remains responsible for processing performed on its behalf by a Data Processor.</li>
+        <li><strong>Section 8(5):</strong> Requires reasonable security safeguards to prevent personal data breaches.</li>
+        <li><strong>Section 8(7):</strong> Addresses erasure of personal data, subject to applicable legal retention requirements.</li>
+    </ul>
+    <img src="/static/evidence/dpdp-act-section-8.png" alt="DPDP Act 2023 Section 8 (printed page 10)" class="evidence-img">
+
+    <h3>Evidence 2 — DPDP Rules, 2025 (Rule 6, printed page 26)</h3>
+    <p>
+        Official source:
+        <a href="https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf#page=24" target="_blank" rel="noopener noreferrer">DPDP Rules 2025 Gazette PDF</a>
+    </p>
+    <ul>
+        <li><strong>Rule 6(1)(a):</strong> Explicitly lists security measures including encryption, obfuscation, masking, and virtual tokens.</li>
+        <li><strong>Rule 6(1)(c):</strong> Covers logs, monitoring, and review to help detect unauthorised access.</li>
+    </ul>
+    <img src="/static/evidence/dpdp-rules-rule-6.png" alt="DPDP Rules 2025 Rule 6 (printed page 26)" class="evidence-img">
+
+    <h3>Evidence 3 — Commencement Notification G.S.R. 843(E)</h3>
+    <p>
+        Official source:
+        <a href="https://www.meity.gov.in/static/uploads/2025/11/c56ceae6c383460ca69577428d36828b.pdf#page=2" target="_blank" rel="noopener noreferrer">Commencement Notification PDF</a>
+    </p>
+    <p>
+        The Act and Rules follow a phased commencement schedule. As of <strong>27 December 2026</strong>,
+        <strong>Section 8</strong> and <strong>Rule 6</strong> are scheduled to commence on <strong>13 May 2027</strong>
+        (they are not yet in force on 27 December 2026).
+    </p>
+    <img src="/static/evidence/commencement-notification.png" alt="Commencement Notification G.S.R. 843(E)" class="evidence-img">
+
+    <h2>3. Connection between the law and DPDP Shield</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Official source</th>
+                <th>What it discusses</th>
+                <th>DPDP Shield's engineering response</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Section 8(5)</td>
+                <td>Reasonable security safeguards</td>
+                <td>Detection, masking, and fail-closed safety checks</td>
+            </tr>
+            <tr>
+                <td>Section 8(1)</td>
+                <td>Responsibility involving data processors</td>
+                <td>Controlled data handling before external sharing</td>
+            </tr>
+            <tr>
+                <td>Section 8(7)</td>
+                <td>Erasure subject to legal retention</td>
+                <td>Future retention-aware deletion design</td>
+            </tr>
+            <tr>
+                <td>Rule 6(1)(a)</td>
+                <td>Masking and other security measures</td>
+                <td>PII detection and placeholder masking</td>
+            </tr>
+            <tr>
+                <td>Rule 6(1)(c)</td>
+                <td>Logs and monitoring</td>
+                <td>Future privacy audit events without raw PII</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>4. Simple architecture flow</h2>
+    <pre>Customer Message
+  |
+  v
+Input Validation — Rejects empty, whitespace-only, non-string, or oversized input.
+  |
+  v
+Five PII Detectors — Searches for PAN, Aadhaar, Phone, UPI, and Bank Account candidates.
+  |
+  v
+Context and Conflict Handling — Uses nearby labels across lines and resolves overlaps.
+  |
+  v
+Masking — Replaces detected spans right-to-left with numbered placeholders.
+  |
+  v
+Privacy Safety Check — Rejects output if any detected value remains or placeholders are missing.
+  |
+  v
+Detection Explanation — Explains each match's type, classification, reason, and placeholder.
+  |
+  v
+Masked Result — Returns only the cleaned text and safe metadata to the user.</pre>
+</body>
+</html>

@@ -1,19 +1,31 @@
+from pathlib import Path
+
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.api.routes.scan import router as scan_router
 
+STATIC_DIR = Path(__file__).resolve().parent / "static"
+
 app = FastAPI(
     title="DPDP Shield",
-    description="Privacy-focused AI API gateway for detecting and masking sensitive Indian PII.",
+    description="Indian personal data detection and masking tool.",
     version="0.1.0",
 )
 
+app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 app.include_router(scan_router)
 
 
-@app.get("/")
-def read_root() -> dict[str, str]:
-    return {"message": "Welcome to DPDP Shield"}
+@app.get("/", include_in_schema=False)
+def scanner_page() -> FileResponse:
+    return FileResponse(STATIC_DIR / "index.html")
+
+
+@app.get("/evidence", include_in_schema=False)
+def evidence_page() -> FileResponse:
+    return FileResponse(STATIC_DIR / "evidence.html")
 
 
 @app.get("/health")

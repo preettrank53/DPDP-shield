@@ -146,8 +146,3 @@ def process_scan(text: str) -> ScanResponse:
         detections=explanations,
         message="Input validated and accepted for scanning.",
     )
-
-
-def prepare_ai_input(scan_result: ScanResponse) -> str:
-    # Extract only validated masked_text so callers cannot pass raw user text directly
-    return scan_result.masked_text

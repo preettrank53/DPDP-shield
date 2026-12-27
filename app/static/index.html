@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DPDP Shield — Personal Data Detection and Masking Tool</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>DPDP Shield</h1>
+    <p class="subtitle">Indian Personal Data Detection and Masking Tool</p>
+
+    <nav>
+        <a href="/">Scanner</a>
+        <a href="/evidence">Why this project?</a>
+        <a href="/docs">API Docs</a>
+    </nav>
+
+    <h2>Enter customer message</h2>
+    <p>Paste an English, Hinglish, or Hindi message to detect supported Indian identifiers and mask them before sharing.</p>
+
+    <div class="controls">
+        <label for="exampleSelect">Example messages:</label>
+        <select id="exampleSelect">
+            <option value="pan_phone">PAN and phone message</option>
+            <option value="aadhaar">Aadhaar message</option>
+            <option value="upi">UPI message</option>
+            <option value="multiline_bank">Multi-line bank account message</option>
+            <option value="hinglish">Messy Hinglish message</option>
+            <option value="all_five">All five PII types</option>
+            <option value="ambiguous">Ambiguous 12-digit number</option>
+            <option value="reference">Reference number (not bank account)</option>
+        </select>
+        <button type="button" id="loadExampleBtn">Load Example</button>
+    </div>
+
+    <textarea id="messageInput" rows="8" placeholder="Paste a customer support message here..."></textarea>
+
+    <div class="controls">
+        <button type="button" id="scanBtn">Scan and Mask</button>
+        <button type="button" id="clearBtn">Clear</button>
+    </div>
+
+    <div id="errorBox" class="error-box hidden"></div>
+
+    <div id="resultsSection" class="hidden">
+        <h2>Detection summary</h2>
+        <p><strong>Total detections:</strong> <span id="totalDetections">0</span></p>
+        <p><strong>Detected types:</strong> <span id="detectedTypes">None</span></p>
+        <p><strong>Count by type:</strong> <span id="typeCounts">None</span></p>
+
+        <h2>Detection explanation</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Type</th>
+                    <th>Classification</th>
+                    <th>Reason</th>
+                    <th>Placeholder</th>
+                </tr>
+            </thead>
+            <tbody id="explanationBody"></tbody>
+        </table>
+
+        <h2>Masked output</h2>
+        <pre id="maskedOutput"></pre>
+        <div class="controls">
+            <button type="button" id="copyBtn">Copy Masked Text</button>
+            <span id="copyStatus"></span>
+        </div>
+
+        <p class="notice">
+            Detection is pattern- and context-based. Some personal information may not be recognised.
+            Ambiguous candidates may require manual review.
+        </p>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
