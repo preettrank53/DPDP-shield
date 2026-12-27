@@ -149,3 +149,76 @@ def test_scan_reports_all_three_types_together():
     assert "QWERT1234Z" not in response.text
     assert "1234-5678-9012" not in response.text
     assert "09876543210" not in response.text
+
+
+def test_scan_reports_upi_detection():
+    response = client.post("/v1/scan", json={"text": "My UPI is preet@okaxis"})
+
+    assert response.status_code == 200
+    data = response.json()
+    assert data["detected_types"] == ["UPI"]
+    assert data["detection_count"] == 1
+    assert "preet@okaxis" not in response.text
+
+
+def test_scan_reports_bank_account_detection():
+    response = client.post(
+        "/v1/scan",
+        json={"text": "My bank account number is 123456789012"},
+    )
+
+    assert response.status_code == 200
+    data = response.json()
+    assert data["detected_types"] == ["BANK_ACCOUNT"]
+    assert data["detection_count"] == 1
+    assert "123456789012" not in response.text
+
+
+def test_scan_reports_pan_and_upi_together():
+    response = client.post(
+        "/v1/scan",
+        json={"text": "My PAN is QWERT1234Z and my UPI is preet@okaxis"},
+    )
+
+    assert response.status_code == 200
+    data = response.json()
+    assert data["detected_types"] == ["PAN", "UPI"]
+    assert data["detection_count"] == 2
+    assert "QWERT1234Z" not in response.text
+    assert "preet@okaxis" not in response.text
+
+
+def test_scan_reports_bank_account_and_phone_together():
+    response = client.post(
+        "/v1/scan",
+        json={"text": "Call 9876543210 for a/c 12345678901234"},
+    )
+
+    assert response.status_code == 200
+    data = response.json()
+    assert data["detected_types"] == ["PHONE", "BANK_ACCOUNT"]
+    assert data["detection_count"] == 2
+    assert "9876543210" not in response.text
+    assert "12345678901234" not in response.text
+
+
+def test_scan_reports_all_five_types_together():
+    response = client.post(
+        "/v1/scan",
+        json={
+            "text": (
+                "PAN QWERT1234Z, Aadhaar 1234 5678 9012, Phone +91 98765 43210, "
+                "UPI preet@okaxis, account no 12345678901234"
+            )
+        },
+    )
+
+    assert response.status_code == 200
+    data = response.json()
+    assert data["detected_types"] == ["PAN", "AADHAAR", "PHONE", "UPI", "BANK_ACCOUNT"]
+    assert data["detection_count"] == 5
+    assert "QWERT1234Z" not in response.text
+    assert "1234 5678 9012" not in response.text
+    assert "98765" not in response.text
+    assert "preet@okaxis" not in response.text
+    assert "12345678901234" not in response.text

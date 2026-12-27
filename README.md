@@ -5,13 +5,16 @@ DPDP Shield is a safety tool that checks messages for personal information befor
 ## What It Does Right Now
 
 - Checks that the message you send is not empty or too long.
-- Looks for **PAN** patterns (for example, `QWERT1234Z`).
-- Looks for **Aadhaar** patterns (for example, `123456789012`, `1234 5678 9012`, or `1234-5678-9012`).
-- Looks for **Indian mobile number** patterns (for example, `9876543210`, `+91 98765 43210`, `98765-43210`, or `09876543210`).
+- Looks for five types of personal details using patterns and nearby words:
+  - **PAN** (for example, `QWERT1234Z`)
+  - **Aadhaar** (for example, `123456789012`, `1234 5678 9012`, or `1234-5678-9012`)
+  - **Indian mobile numbers** (for example, `9876543210`, `+91 98765 43210`, or `09876543210`)
+  - **UPI IDs** (for example, `preet@okaxis` or `9876543210@ybl`, using a small starter list of common UPI handles)
+  - **Bank account number candidates** (9–18 digit numbers placed near words like `bank account`, `account no`, `a/c`, or `khata`)
 - Tells you which types were found and how many were found.
-- Never sends your original message or matched numbers back in the reply.
+- Never sends your original message or matched values back in the reply.
 
-*Note: This only checks if text matches a format. It does not check if a number is real or belongs to someone. UPI ID and bank account checks, hiding personal details, and connecting to an AI are coming next.*
+*Note: Detection uses patterns and nearby context words—it does not verify whether any ID, phone number, UPI ID, or bank account is real. The UPI detector uses a limited starter list of handles, and bank account detection depends on nearby words so it can miss numbers without context. Hiding personal details and connecting to an AI are coming next.*
 
 ## Project Folders
 
