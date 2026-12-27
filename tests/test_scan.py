@@ -354,3 +354,42 @@ def test_scan_api_returns_generic_error_when_safety_validation_fails(monkeypatch
     assert "QWERT1234Z" not in response.text
     assert "9876543210" not in response.text
     assert "Simulated safety failure" not in response.text
+
+
+def test_scan_api_aadhaar_classification_examples():
+    # Example A: context-supported Aadhaar
+    res_a = client.post("/v1/scan", json={"text": "My Aadhaar number is 123456789012."})
+    assert res_a.status_code == 200
+    data_a = res_a.json()
+    assert data_a["detected_types"] == ["AADHAAR"]
+    assert data_a["masked_text"] == "My Aadhaar number is [AADHAAR_1]."
+    assert data_a["detections"][0]["confidence"] == "context_supported"
+    assert data_a["detections"][0]["placeholder"] == "[AADHAAR_1]"
+
+    # Example B: reference number is not treated as Aadhaar
+    res_b = client.post("/v1/scan", json={"text": "Reference Number: 123456789012"})
+    assert res_b.status_code == 200
+    data_b = res_b.json()
+    assert data_b["detected_types"] == []
+    assert data_b["detection_count"] == 0
+    assert data_b["masked_text"] == "Reference Number: 123456789012"
+
+    # Example C: ambiguous 12-digit number needs review but is still masked
+    res_c = client.post("/v1/scan", json={"text": "My number is 123456789012."})
+    assert res_c.status_code == 200
+    data_c = res_c.json()
+    assert data_c["detected_types"] == ["POSSIBLE_AADHAAR"]
+    assert data_c["masked_text"] == "My number is [POSSIBLE_AADHAAR_1]."
+    assert data_c["detections"][0]["confidence"] == "needs_review"
+    assert data_c["detections"][0]["placeholder"] == "[POSSIBLE_AADHAAR_1]"
+    assert "123456789012" not in res_c.text
+
+    # Example D: bank account priority
+    res_d = client.post("/v1/scan", json={"text": "Bank Account Number: 123456789012"})
+    assert res_d.status_code == 200
+    assert res_d.json()["detected_types"] == ["BANK_ACCOUNT"]
+
+    # Example E: 91-prefixed phone priority
+    res_e = client.post("/v1/scan", json={"text": "Phone: 919876543210"})
+    assert res_e.status_code == 200
+    assert res_e.json()["detected_types"] == ["PHONE"]

@@ -108,7 +108,7 @@ def test_false_positives_and_punctuation():
     assert process_scan("My email is person@gmail.com").detection_count == 0
     assert process_scan("The reference number is 1234567890123456").detection_count == 0
     assert process_scan("Mera account check karna hai").detection_count == 0
-    assert process_scan("I ordered 123456789012 items").detected_types == ["AADHAAR"]
+    assert process_scan("I ordered 123456789012 items").detected_types == ["POSSIBLE_AADHAAR"]
 
     punctuated = process_scan("PAN:QWERT1234Z;  phone: +91 98765-43210!  UPI:(preet@okaxis)")
     assert punctuated.detected_types == ["PAN", "PHONE", "UPI"]

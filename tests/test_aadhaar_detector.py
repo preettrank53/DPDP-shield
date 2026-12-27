@@ -30,8 +30,8 @@ def test_find_multiple_aadhaar_candidates():
     matches = find_aadhaar_candidates(text)
 
     assert len(matches) == 2
-    assert matches[0] == {"entity_type": "AADHAAR", "start": 6, "end": 18}
-    assert matches[1] == {"entity_type": "AADHAAR", "start": 30, "end": 44}
+    assert matches[0] == {"entity_type": "POSSIBLE_AADHAAR", "start": 6, "end": 18}
+    assert matches[1] == {"entity_type": "POSSIBLE_AADHAAR", "start": 30, "end": 44}
 
 
 def test_ignore_incomplete_aadhaar_number():

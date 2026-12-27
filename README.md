@@ -7,7 +7,7 @@ DPDP Shield is a safety tool that checks messages for personal information befor
 - Checks that the message you send is not empty or too long.
 - Looks for five types of personal details using patterns and nearby words:
   - **PAN** (for example, `QWERT1234Z`)
-  - **Aadhaar** (for example, `123456789012`, `1234 5678 9012`, or `1234-5678-9012`)
+  - **Aadhaar** (context-supported `AADHAAR` when near labels like `Aadhaar`, `Aadhar`, `UID`, or `आधार`; bare 12-digit numbers without context are flagged as `POSSIBLE_AADHAAR` for review and still masked, while clearly labelled `Reference Number`, `Order ID`, or `Transaction ID` values are ignored)
   - **Indian mobile numbers** (for example, `9876543210`, `+91 98765 43210`, or `09876543210`)
   - **UPI IDs** (for example, `preet@okaxis` or `9876543210@ybl`, using a small starter list of common UPI handles)
   - **Bank account number candidates** (9–18 digit numbers using same-line and multi-line context—such as `Account Details:` or `Account Number:` followed by a number on the next line—while ignoring weak clues like a bank name alone or unrelated labels like `Reference Number`, `Order ID`, or `Phone`)

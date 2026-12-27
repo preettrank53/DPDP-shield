@@ -12,12 +12,20 @@ class ScanRequest(BaseModel):
         return value
 
 
+class DetectionExplanation(BaseModel):
+    entity_type: str
+    confidence: str
+    reason: str
+    placeholder: str
+
+
 class ScanResponse(BaseModel):
-    # Never send the user's text or PAN back
+    # Never send the user's text or detected values back
     request_id: str
     status: str
     original_length: int
     detected_types: list[str]
     detection_count: int
     masked_text: str
+    detections: list[DetectionExplanation] = []
     message: str
