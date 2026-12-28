@@ -89,7 +89,11 @@ DPDP Shield combines **rule-based Indian PII detectors** (regex + context rules)
 
 `POST /v1/gateway` accepts a multi-turn AI conversation (`messages` with `system`, `user`, or `assistant` roles and plain string `content`) plus a `domain` profile (`fintech`, `healthcare`, or `general_support`), scans and masks **every** message in the history, runs safety validation, and returns the cleaned conversation ready for an AI provider.
 
-**Example Request:**
+- **Authentication:** Requires an `X-API-Key` header matching the `DPDP_API_KEY` environment variable (validated with constant-time comparison). Set `DPDP_API_KEY` in your environment or `.env` (see `.env.example`).
+- **Rate Limiting & Size Limits:** Defaults to 30 requests per 60 seconds (`DPDP_RATE_LIMIT_MAX` / `DPDP_RATE_LIMIT_WINDOW`) and a 64 KB (`65,536` byte) request body limit.
+- **Public Demo Pages:** `/`, `/evidence`, `/evaluation`, `/health`, `/docs`, and `POST /v1/scan` remain open for local demonstration without an API key.
+
+**Example Request (`X-API-Key: <your-DPDP_API_KEY>`):**
 ```json
 {
   "domain": "fintech",

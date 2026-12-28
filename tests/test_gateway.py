@@ -1,14 +1,81 @@
 from fastapi.testclient import TestClient
+import pytest
 
 from app.main import app
 from app.safety.output_validator import MaskValidationError
+from app.security.rate_limiter import gateway_rate_limiter
 
 client = TestClient(app)
+
+TEST_API_KEY = "test-gateway-secret-key"
+AUTH_HEADERS = {"X-API-Key": TEST_API_KEY}
+
+
+@pytest.fixture(autouse=True)
+def configure_gateway_security(monkeypatch):
+    monkeypatch.setenv("DPDP_API_KEY", TEST_API_KEY)
+    gateway_rate_limiter.max_requests = 30
+    gateway_rate_limiter.window_seconds = 60
+    gateway_rate_limiter.reset()
+
+
+def test_gateway_missing_api_key_returns_401():
+    response = client.post(
+        "/v1/gateway",
+        json={"messages": [{"role": "user", "content": "Hello"}]},
+    )
+    assert response.status_code == 401
+    assert response.json() == {"detail": "Invalid or missing API key."}
+    assert TEST_API_KEY not in response.text
+
+
+def test_gateway_incorrect_api_key_returns_401():
+    response = client.post(
+        "/v1/gateway",
+        headers={"X-API-Key": "wrong-key"},
+        json={"messages": [{"role": "user", "content": "Hello"}]},
+    )
+    assert response.status_code == 401
+    assert response.json() == {"detail": "Invalid or missing API key."}
+    assert TEST_API_KEY not in response.text
+
+
+def test_gateway_fails_closed_when_api_key_not_configured(monkeypatch):
+    monkeypatch.delenv("DPDP_API_KEY", raising=False)
+    response = client.post(
+        "/v1/gateway",
+        headers=AUTH_HEADERS,
+        json={"messages": [{"role": "user", "content": "Hello"}]},
+    )
+    assert response.status_code == 503
+
+
+def test_gateway_rate_limit_blocks_excessive_requests():
+    gateway_rate_limiter.max_requests = 2
+    gateway_rate_limiter.window_seconds = 60
+    gateway_rate_limiter.reset()
+
+    payload = {"messages": [{"role": "user", "content": "Hello"}]}
+    assert client.post("/v1/gateway", headers=AUTH_HEADERS, json=payload).status_code == 200
+    assert client.post("/v1/gateway", headers=AUTH_HEADERS, json=payload).status_code == 200
+
+    blocked = client.post("/v1/gateway", headers=AUTH_HEADERS, json=payload)
+    assert blocked.status_code == 429
+    assert blocked.json() == {"detail": "Rate limit exceeded. Please try again later."}
+
+
+def test_gateway_rejects_oversized_request():
+    # Exceed 65,536 byte raw body limit
+    huge_payload = {"messages": [{"role": "user", "content": "a" * 9000} for _ in range(8)]}
+    response = client.post("/v1/gateway", headers=AUTH_HEADERS, json=huge_payload)
+    assert response.status_code == 413
+    assert response.json() == {"detail": "Request payload too large."}
 
 
 def test_gateway_single_message_masks_person_and_pan():
     response = client.post(
         "/v1/gateway",
+        headers=AUTH_HEADERS,
         json={
             "domain": "fintech",
             "messages": [
@@ -32,6 +99,7 @@ def test_gateway_single_message_masks_person_and_pan():
 def test_gateway_scans_older_and_latest_messages_in_conversation():
     response = client.post(
         "/v1/gateway",
+        headers=AUTH_HEADERS,
         json={
             "domain": "fintech",
             "messages": [
@@ -54,6 +122,7 @@ def test_gateway_scans_older_and_latest_messages_in_conversation():
 def test_gateway_supports_healthcare_and_general_support_domains():
     hc = client.post(
         "/v1/gateway",
+        headers=AUTH_HEADERS,
         json={
             "domain": "healthcare",
             "messages": [{"role": "user", "content": "Patient ID: MRN123456, Phone: 9876543210"}],
@@ -66,6 +135,7 @@ def test_gateway_supports_healthcare_and_general_support_domains():
 
     gs = client.post(
         "/v1/gateway",
+        headers=AUTH_HEADERS,
         json={
             "domain": "general_support",
             "messages": [{"role": "user", "content": "Order ID: ORD123456, Email: amit@example.com"}],
@@ -81,6 +151,7 @@ def test_gateway_supports_healthcare_and_general_support_domains():
 def test_gateway_no_pii_present():
     response = client.post(
         "/v1/gateway",
+        headers=AUTH_HEADERS,
         json={"messages": [{"role": "user", "content": "What are your branch timings?"}]},
     )
     assert response.status_code == 200
@@ -95,6 +166,7 @@ def test_gateway_no_pii_present():
 def test_gateway_multiple_pii_types_in_one_message():
     response = client.post(
         "/v1/gateway",
+        headers=AUTH_HEADERS,
         json={
             "domain": "fintech",
             "messages": [
@@ -113,34 +185,37 @@ def test_gateway_multiple_pii_types_in_one_message():
 
 
 def test_gateway_rejects_empty_unsupported_and_malformed_payloads():
-    # Empty messages list
-    assert client.post("/v1/gateway", json={"messages": []}).status_code == 422
-
-    # Empty or whitespace-only content
     assert (
-        client.post("/v1/gateway", json={"messages": [{"role": "user", "content": "   "}]}).status_code
-        == 422
+        client.post("/v1/gateway", headers=AUTH_HEADERS, json={"messages": []}).status_code == 422
     )
-
-    # Unsupported role
-    assert (
-        client.post("/v1/gateway", json={"messages": [{"role": "tool", "content": "hello"}]}).status_code
-        == 422
-    )
-
-    # Unsupported non-string content structure
     assert (
         client.post(
             "/v1/gateway",
+            headers=AUTH_HEADERS,
+            json={"messages": [{"role": "user", "content": "   "}]},
+        ).status_code
+        == 422
+    )
+    assert (
+        client.post(
+            "/v1/gateway",
+            headers=AUTH_HEADERS,
+            json={"messages": [{"role": "tool", "content": "hello"}]},
+        ).status_code
+        == 422
+    )
+    assert (
+        client.post(
+            "/v1/gateway",
+            headers=AUTH_HEADERS,
             json={"messages": [{"role": "user", "content": [{"type": "text", "text": "hi"}]}]},
         ).status_code
         == 422
     )
-
-    # Extra unscanned fields rejected
     assert (
         client.post(
             "/v1/gateway",
+            headers=AUTH_HEADERS,
             json={
                 "messages": [
                     {"role": "user", "content": "hello", "attachments": ["file.pdf"]}
@@ -149,19 +224,19 @@ def test_gateway_rejects_empty_unsupported_and_malformed_payloads():
         ).status_code
         == 422
     )
-
-    # Unsupported domain
     assert (
         client.post(
             "/v1/gateway",
+            headers=AUTH_HEADERS,
             json={"domain": "unknown", "messages": [{"role": "user", "content": "hello"}]},
         ).status_code
         == 422
     )
-
-    # Exceeds message count limit (50)
     too_many = [{"role": "user", "content": "hi"} for _ in range(51)]
-    assert client.post("/v1/gateway", json={"messages": too_many}).status_code == 422
+    assert (
+        client.post("/v1/gateway", headers=AUTH_HEADERS, json={"messages": too_many}).status_code
+        == 422
+    )
 
 
 def test_gateway_fails_closed_on_safety_validation_error(monkeypatch):
@@ -172,6 +247,7 @@ def test_gateway_fails_closed_on_safety_validation_error(monkeypatch):
     secret = "My PAN is ABCDE1234F"
     response = client.post(
         "/v1/gateway",
+        headers=AUTH_HEADERS,
         json={"messages": [{"role": "user", "content": secret}]},
     )
     assert response.status_code == 500

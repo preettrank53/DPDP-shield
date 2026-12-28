@@ -1,13 +1,39 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 
 from app.safety.output_validator import MaskValidationError
 from app.schemas.gateway import GatewayRequest, GatewayResponse
+from app.security.auth import verify_api_key
+from app.security.rate_limiter import enforce_gateway_rate_limit
 from app.services.gateway_service import process_gateway
+
+MAX_GATEWAY_BODY_BYTES = 65536
 
 router = APIRouter(prefix="/v1", tags=["gateway"])
 
 
-@router.post("/gateway", response_model=GatewayResponse)
+async def enforce_gateway_size_limit(request: Request) -> None:
+    content_length = request.headers.get("content-length")
+    if content_length is not None:
+        try:
+            if int(content_length) > MAX_GATEWAY_BODY_BYTES:
+                raise HTTPException(status_code=413, detail="Request payload too large.")
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail="Invalid Content-Length header.") from exc
+
+    body = await request.body()
+    if len(body) > MAX_GATEWAY_BODY_BYTES:
+        raise HTTPException(status_code=413, detail="Request payload too large.")
+
+
+@router.post(
+    "/gateway",
+    response_model=GatewayResponse,
+    dependencies=[
+        Depends(verify_api_key),
+        Depends(enforce_gateway_rate_limit),
+        Depends(enforce_gateway_size_limit),
+    ],
+)
 def gateway_endpoint(payload: GatewayRequest) -> GatewayResponse:
     try:
         return process_gateway(payload.messages, domain=payload.domain)
