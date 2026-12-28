@@ -52,7 +52,7 @@ def _classify_format_or_context(
     return classified
 
 
-def process_scan(text: str) -> ScanResponse:
+def detect_entities(text: str) -> list[dict[str, int | str]]:
     pan_matches = _classify_format_or_context(
         text,
         find_pan_candidates(text),
@@ -90,21 +90,14 @@ def process_scan(text: str) -> ScanResponse:
         for m in find_aadhaar_candidates_with_reasons(text)
         if not _has_overlap(m, bank_matches + phone_matches)
     ]
-    aadhaar_matches = [m for m in aadhaar_all if m["entity_type"] == "AADHAAR"]
-    possible_aadhaar_matches = [
-        m for m in aadhaar_all if m["entity_type"] == "POSSIBLE_AADHAAR"
-    ]
 
-    detector_results = [
-        ("PAN", pan_matches),
-        ("AADHAAR", aadhaar_matches),
-        ("POSSIBLE_AADHAAR", possible_aadhaar_matches),
-        ("PHONE", phone_matches),
-        ("UPI", upi_matches),
-        ("BANK_ACCOUNT", bank_matches),
-    ]
+    all_detections = pan_matches + aadhaar_all + phone_matches + upi_matches + bank_matches
+    all_detections.sort(key=lambda item: (int(item["start"]), int(item["end"])))
+    return all_detections
 
-    all_detections = [match for _, matches in detector_results for match in matches]
+
+def process_scan(text: str) -> ScanResponse:
+    all_detections = detect_entities(text)
     masker_inputs = [
         {"entity_type": m["entity_type"], "start": m["start"], "end": m["end"]}
         for m in all_detections
@@ -116,10 +109,9 @@ def process_scan(text: str) -> ScanResponse:
     except (ValueError, MaskValidationError) as exc:
         raise MaskValidationError("Masking safety check failed") from exc
 
-    # Build explanation list in left-to-right order to match placeholder numbering
     type_counts: dict[str, int] = {}
     explanations: list[DetectionExplanation] = []
-    for m in sorted(all_detections, key=lambda item: (int(item["start"]), int(item["end"]))):
+    for m in all_detections:
         etype = str(m["entity_type"])
         count = type_counts.get(etype, 0) + 1
         type_counts[etype] = count
@@ -132,8 +124,9 @@ def process_scan(text: str) -> ScanResponse:
             )
         )
 
-    detected_types = [label for label, matches in detector_results if matches]
-    detection_count = len(all_detections)
+    ordered_types = ("PAN", "AADHAAR", "POSSIBLE_AADHAAR", "PHONE", "UPI", "BANK_ACCOUNT")
+    present_types = {str(m["entity_type"]) for m in all_detections}
+    detected_types = [t for t in ordered_types if t in present_types]
 
     # Never send the user's text or detected values back
     return ScanResponse(
@@ -141,7 +134,7 @@ def process_scan(text: str) -> ScanResponse:
         status="received",
         original_length=len(text),
         detected_types=detected_types,
-        detection_count=detection_count,
+        detection_count=len(all_detections),
         masked_text=masked_text,
         detections=explanations,
         message="Input validated and accepted for scanning.",

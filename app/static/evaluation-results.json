@@ -1,0 +1,74 @@
+{
+  "dataset_name": "evaluation_v1",
+  "dataset_version": "1.0",
+  "evaluation_date": "2026-12-28",
+  "total_examples": 150,
+  "total_expected_detections": 167,
+  "total_actual_detections": 167,
+  "negative_examples": 30,
+  "multi_pii_examples": 34,
+  "overall": {
+    "tp": 167,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "per_type": {
+    "PAN": {
+      "tp": 33,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "AADHAAR": {
+      "tp": 23,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "POSSIBLE_AADHAAR": {
+      "tp": 21,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "PHONE": {
+      "tp": 31,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "UPI": {
+      "tp": 27,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "BANK_ACCOUNT": {
+      "tp": 32,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "known_limitations": [
+    "Evaluated on a 150-message synthetic dataset, not real customer conversations.",
+    "Pattern and context rules can miss uncommon formats, typos, or unsupported UPI handles.",
+    "Bank account and Aadhaar context rules rely on nearby labels and limited line distance.",
+    "Does not detect personal names, addresses, or verify whether any identifier is genuine."
+  ]
+}

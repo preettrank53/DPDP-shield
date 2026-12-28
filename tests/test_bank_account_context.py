@@ -93,6 +93,13 @@ def test_customer_phone_remains_phone_not_bank_account():
     assert result.masked_text == "Customer Phone: [PHONE_1]"
 
 
+def test_phone_followed_by_account_no_on_same_line_detects_both():
+    result = process_scan("Mobile 9876543210, Account No 123456789012.")
+    assert result.detected_types == ["PHONE", "BANK_ACCOUNT"]
+    assert result.detection_count == 2
+    assert result.masked_text == "Mobile [PHONE_1], Account No [BANK_ACCOUNT_1]."
+
+
 def test_aadhaar_without_account_context_remains_aadhaar():
     text = "Aadhaar: 1234 5678 9012"
     assert find_bank_account_candidates(text) == []

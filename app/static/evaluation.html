@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluation — DPDP Shield</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Detection Evaluation</h1>
+    <p class="subtitle">Measured precision, recall, and F1 on an independently labelled synthetic dataset</p>
+
+    <nav>
+        <a href="/">Scanner</a>
+        <a href="/evidence">Why this project?</a>
+        <a href="/evaluation">Evaluation</a>
+        <a href="/docs">API Docs</a>
+    </nav>
+
+    <div id="evalError" class="error-box hidden"></div>
+
+    <h2>Dataset summary</h2>
+    <p><strong>Dataset name:</strong> <span id="datasetName">-</span></p>
+    <p><strong>Synthetic messages evaluated:</strong> <span id="totalExamples">-</span></p>
+    <p><strong>Expected detections:</strong> <span id="totalExpected">-</span></p>
+    <p><strong>Evaluation date:</strong> <span id="evaluationDate">-</span></p>
+
+    <h2>Performance table</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Entity type</th>
+                <th>Precision</th>
+                <th>Recall</th>
+                <th>F1</th>
+            </tr>
+        </thead>
+        <tbody id="metricsBody"></tbody>
+    </table>
+
+    <h2>Error summary</h2>
+    <p><strong>False positives:</strong> <span id="totalFp">-</span></p>
+    <p><strong>False negatives:</strong> <span id="totalFn">-</span></p>
+    <p><strong>Total examples evaluated:</strong> <span id="errorTotalExamples">-</span></p>
+
+    <h2>Methodology and limitations</h2>
+    <ul id="limitationsList"></ul>
+
+    <script src="/static/evaluation.js"></script>
+</body>
+</html>

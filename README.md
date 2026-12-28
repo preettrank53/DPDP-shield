@@ -19,9 +19,10 @@ Customer support messages often contain sensitive Indian identifiers (PAN, Aadha
 - **Context-Aware Detection & Explanations:** Classifies each match as `context_supported`, `format_match`, or `needs_review` with a plain-English reason and no made-up accuracy percentages.
 - **Right-to-Left Masking:** Replaces detected spans with numbered placeholders without corrupting surrounding text, punctuation, or Hindi/Unicode characters.
 - **Privacy Safety Gate:** Verifies after masking that no detected original value remains and all expected placeholders are present; rejects unsafe output with a generic error.
-- **Simple HTML Scanner & Legal Evidence Pages:**
+- **Simple HTML Scanner, Legal Evidence & Evaluation Pages:**
   - `/` — Plain HTML/CSS/JS scanner to test messages, view the detection explanation table, and copy masked output.
   - `/evidence` — Explains the DPDP Act, 2023 (Section 8), DPDP Rules, 2025 (Rule 6), and the phased commencement timeline (scheduled for 13 May 2027, checked 27 December 2026) with official PDF page exports and links.
+  - `/evaluation` — Displays measured precision, recall, F1, error counts, and limitations from the synthetic evaluation dataset.
 
 ## Legal Inspiration and Limitations
 
@@ -55,10 +56,25 @@ DPDP Shield is an educational engineering project inspired by India's Digital Pe
    - API Docs (Swagger UI): `http://127.0.0.1:8000/docs`
    - Health Check: `http://127.0.0.1:8000/health`
 
+## Evaluation and Detection Performance
+
+- **Dataset (`tests/datasets/evaluation_v1.jsonl`):** 150 independently labelled synthetic messages (167 expected detections, 30 negative examples, 34 multi-PII examples) covering individual types, multi-PII messages, multi-line/Hinglish context, difficult negatives, and ambiguous 12-digit numbers.
+- **How to run:**
+  ```powershell
+  python scripts/evaluate_detection.py
+  ```
+  This writes `app/static/evaluation-results.json` using the production `detect_entities()` pipeline (without storing any raw message text or sensitive values).
+- **Metric definitions:**
+  - **Precision:** `TP / (TP + FP)` — of all detections reported, how many matched the exact expected type and span.
+  - **Recall:** `TP / (TP + FN)` — of all expected detections, how many were found with the exact type and span.
+  - **F1 score:** `2 * Precision * Recall / (Precision + Recall)`.
+- **Measured results on `evaluation_v1` (2026-12-28):** `TP = 167`, `FP = 0`, `FN = 0`, `Precision = 1.0`, `Recall = 1.0`, `F1 = 1.0` across `PAN`, `AADHAAR`, `POSSIBLE_AADHAAR`, `PHONE`, `UPI`, and `BANK_ACCOUNT`.
+- **Limitations:** These scores apply only to this 150-message synthetic benchmark and do **not** prove 100% real-world accuracy. Uncommon formats, typos, unsupported UPI handles, personal names, and addresses are not covered.
+
 ## Automated Tests
 
 Run all tests with:
 ```powershell
 python -m pytest -v
 ```
-The test suite covers all five detectors, multi-line context rules, masking, safety validation, web pages, and a 500-message synthetic English/Hinglish benchmark.
+The test suite covers all five detectors, multi-line context rules, masking, safety validation, web pages, evaluation metrics, and a 500-message synthetic English/Hinglish benchmark.

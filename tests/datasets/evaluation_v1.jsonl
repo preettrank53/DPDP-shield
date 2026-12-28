@@ -1,0 +1,150 @@
+{"id": "eval_001", "text": "My PAN is QWERT1234Z", "expected_detections": [{"entity_type": "PAN", "start": 10, "end": 20, "confidence": "context_supported"}]}
+{"id": "eval_002", "text": "Kindly verify ABCDE1234F for KYC.", "expected_detections": [{"entity_type": "PAN", "start": 14, "end": 24, "confidence": "format_match"}]}
+{"id": "eval_003", "text": "PAN Card: ZXCVB9876M", "expected_detections": [{"entity_type": "PAN", "start": 10, "end": 20, "confidence": "context_supported"}]}
+{"id": "eval_004", "text": "Permanent Account Number is HJKLM4321P.", "expected_detections": [{"entity_type": "PAN", "start": 28, "end": 38, "confidence": "context_supported"}]}
+{"id": "eval_005", "text": "mera pan no pqrst6789k hai", "expected_detections": [{"entity_type": "PAN", "start": 12, "end": 22, "confidence": "context_supported"}]}
+{"id": "eval_006", "text": "Submitted LMNOP2468Q yesterday.", "expected_detections": [{"entity_type": "PAN", "start": 10, "end": 20, "confidence": "format_match"}]}
+{"id": "eval_007", "text": "PAN-GHJKL1357R pending link", "expected_detections": [{"entity_type": "PAN", "start": 4, "end": 14, "confidence": "context_supported"}]}
+{"id": "eval_008", "text": "pan details: bvcxz8642n", "expected_detections": [{"entity_type": "PAN", "start": 13, "end": 23, "confidence": "context_supported"}]}
+{"id": "eval_009", "text": "Check (TYUIO7531D) status.", "expected_detections": [{"entity_type": "PAN", "start": 7, "end": 17, "confidence": "format_match"}]}
+{"id": "eval_010", "text": "नमस्ते, मेरा PAN ASDFG9999K है।", "expected_detections": [{"entity_type": "PAN", "start": 17, "end": 27, "confidence": "context_supported"}]}
+{"id": "eval_011", "text": "My Aadhaar number is 123456789012.", "expected_detections": [{"entity_type": "AADHAAR", "start": 21, "end": 33, "confidence": "context_supported"}]}
+{"id": "eval_012", "text": "Aadhaar: 1234 5678 9012", "expected_detections": [{"entity_type": "AADHAAR", "start": 9, "end": 23, "confidence": "context_supported"}]}
+{"id": "eval_013", "text": "UID No: 9876-5432-1098", "expected_detections": [{"entity_type": "AADHAAR", "start": 8, "end": 22, "confidence": "context_supported"}]}
+{"id": "eval_014", "text": "Mera aadhar no 2345 6789 0123 hai.", "expected_detections": [{"entity_type": "AADHAAR", "start": 15, "end": 29, "confidence": "context_supported"}]}
+{"id": "eval_015", "text": "Bhai adhar 345678901234 link krdo.", "expected_detections": [{"entity_type": "AADHAAR", "start": 11, "end": 23, "confidence": "context_supported"}]}
+{"id": "eval_016", "text": "Adhaar-4567-8901-2345 failed eKYC", "expected_detections": [{"entity_type": "AADHAAR", "start": 7, "end": 21, "confidence": "context_supported"}]}
+{"id": "eval_017", "text": "मेरा आधार नंबर 5678 9012 3456 है।", "expected_detections": [{"entity_type": "AADHAAR", "start": 15, "end": 29, "confidence": "context_supported"}]}
+{"id": "eval_018", "text": "Aadhaar seeding for 678901234567 pending", "expected_detections": [{"entity_type": "AADHAAR", "start": 20, "end": 32, "confidence": "context_supported"}]}
+{"id": "eval_019", "text": "UID number 7890 1234 5678", "expected_detections": [{"entity_type": "AADHAAR", "start": 11, "end": 25, "confidence": "context_supported"}]}
+{"id": "eval_020", "text": "मेरा आधार 8901-2345-6789 अपडेट करो।", "expected_detections": [{"entity_type": "AADHAAR", "start": 10, "end": 24, "confidence": "context_supported"}]}
+{"id": "eval_021", "text": "Call 9876543210 for details.", "expected_detections": [{"entity_type": "PHONE", "start": 5, "end": 15, "confidence": "format_match"}]}
+{"id": "eval_022", "text": "Mobile Number: +91 98765 43210", "expected_detections": [{"entity_type": "PHONE", "start": 15, "end": 30, "confidence": "context_supported"}]}
+{"id": "eval_023", "text": "Phone: 919876543210", "expected_detections": [{"entity_type": "PHONE", "start": 7, "end": 19, "confidence": "context_supported"}]}
+{"id": "eval_024", "text": "Mob No: 09876543210", "expected_detections": [{"entity_type": "PHONE", "start": 8, "end": 19, "confidence": "context_supported"}]}
+{"id": "eval_025", "text": "WhatsApp Number 87654-32109", "expected_detections": [{"entity_type": "PHONE", "start": 16, "end": 27, "confidence": "context_supported"}]}
+{"id": "eval_026", "text": "Contact Number: 76543 21098", "expected_detections": [{"entity_type": "PHONE", "start": 16, "end": 27, "confidence": "context_supported"}]}
+{"id": "eval_027", "text": "Please reach me at +91-6543210987.", "expected_detections": [{"entity_type": "PHONE", "start": 19, "end": 33, "confidence": "format_match"}]}
+{"id": "eval_028", "text": "Mera mobile 9123456789 band hai.", "expected_detections": [{"entity_type": "PHONE", "start": 12, "end": 22, "confidence": "context_supported"}]}
+{"id": "eval_029", "text": "Phone-8123456789 par OTP bhejo.", "expected_detections": [{"entity_type": "PHONE", "start": 6, "end": 16, "confidence": "context_supported"}]}
+{"id": "eval_030", "text": "Reach out on 7123456789 asap.", "expected_detections": [{"entity_type": "PHONE", "start": 13, "end": 23, "confidence": "format_match"}]}
+{"id": "eval_031", "text": "My UPI ID is preet@okaxis.", "expected_detections": [{"entity_type": "UPI", "start": 13, "end": 25, "confidence": "context_supported"}]}
+{"id": "eval_032", "text": "Send refund to rahul@ybl.", "expected_detections": [{"entity_type": "UPI", "start": 15, "end": 24, "confidence": "format_match"}]}
+{"id": "eval_033", "text": "VPA: sneha.12@okhdfcbank", "expected_detections": [{"entity_type": "UPI", "start": 5, "end": 24, "confidence": "context_supported"}]}
+{"id": "eval_034", "text": "Payment ID: amit_99@oksbi", "expected_detections": [{"entity_type": "UPI", "start": 12, "end": 25, "confidence": "context_supported"}]}
+{"id": "eval_035", "text": "Pay via neha-2@okicici", "expected_detections": [{"entity_type": "UPI", "start": 8, "end": 22, "confidence": "format_match"}]}
+{"id": "eval_036", "text": "UPI Number: 9876543210@paytm", "expected_detections": [{"entity_type": "UPI", "start": 12, "end": 28, "confidence": "context_supported"}]}
+{"id": "eval_037", "text": "Transfer to rohit@ibl please.", "expected_detections": [{"entity_type": "UPI", "start": 12, "end": 21, "confidence": "format_match"}]}
+{"id": "eval_038", "text": "UPI: VIKAS@AXL", "expected_detections": [{"entity_type": "UPI", "start": 5, "end": 14, "confidence": "context_supported"}]}
+{"id": "eval_039", "text": "Mera upi priya@upi hai.", "expected_detections": [{"entity_type": "UPI", "start": 9, "end": 18, "confidence": "context_supported"}]}
+{"id": "eval_040", "text": "Refund failed on kiran@okaxis!", "expected_detections": [{"entity_type": "UPI", "start": 17, "end": 29, "confidence": "format_match"}]}
+{"id": "eval_041", "text": "My bank account number is 123456789012.", "expected_detections": [{"entity_type": "BANK_ACCOUNT", "start": 26, "end": 38, "confidence": "context_supported"}]}
+{"id": "eval_042", "text": "Account No: 98765432109", "expected_detections": [{"entity_type": "BANK_ACCOUNT", "start": 12, "end": 23, "confidence": "context_supported"}]}
+{"id": "eval_043", "text": "Check a/c 12345678901234 balance.", "expected_detections": [{"entity_type": "BANK_ACCOUNT", "start": 10, "end": 24, "confidence": "context_supported"}]}
+{"id": "eval_044", "text": "Mera khata number 1234567890123456 hai.", "expected_detections": [{"entity_type": "BANK_ACCOUNT", "start": 18, "end": 34, "confidence": "context_supported"}]}
+{"id": "eval_045", "text": "ac no: 1234 5678 9012", "expected_detections": [{"entity_type": "BANK_ACCOUNT", "start": 7, "end": 21, "confidence": "context_supported"}]}
+{"id": "eval_046", "text": "Account Number: 1234-5678-9012", "expected_detections": [{"entity_type": "BANK_ACCOUNT", "start": 16, "end": 30, "confidence": "context_supported"}]}
+{"id": "eval_047", "text": "Bank Account: 987654321", "expected_detections": [{"entity_type": "BANK_ACCOUNT", "start": 14, "end": 23, "confidence": "context_supported"}]}
+{"id": "eval_048", "text": "Salary missing in account 112233445566.", "expected_detections": [{"entity_type": "BANK_ACCOUNT", "start": 26, "end": 38, "confidence": "context_supported"}]}
+{"id": "eval_049", "text": "A/C No 99887766554433 frozen.", "expected_detections": [{"entity_type": "BANK_ACCOUNT", "start": 7, "end": 21, "confidence": "context_supported"}]}
+{"id": "eval_050", "text": "Mera bank account 556677889900 hai.", "expected_detections": [{"entity_type": "BANK_ACCOUNT", "start": 18, "end": 30, "confidence": "context_supported"}]}
+{"id": "eval_051", "text": "PAN QWERT1234Z and phone 9876543210.", "expected_detections": [{"entity_type": "PAN", "start": 4, "end": 14, "confidence": "context_supported"}, {"entity_type": "PHONE", "start": 25, "end": 35, "confidence": "context_supported"}]}
+{"id": "eval_052", "text": "Aadhaar 1234 5678 9012, UPI preet@okaxis.", "expected_detections": [{"entity_type": "AADHAAR", "start": 8, "end": 22, "confidence": "context_supported"}, {"entity_type": "UPI", "start": 28, "end": 40, "confidence": "context_supported"}]}
+{"id": "eval_053", "text": "PAN ABCDE1234F, second PAN QWERT1234Z.", "expected_detections": [{"entity_type": "PAN", "start": 4, "end": 14, "confidence": "context_supported"}, {"entity_type": "PAN", "start": 27, "end": 37, "confidence": "context_supported"}]}
+{"id": "eval_054", "text": "Call 9876543210 or +91 87654 32109.", "expected_detections": [{"entity_type": "PHONE", "start": 5, "end": 15, "confidence": "format_match"}, {"entity_type": "PHONE", "start": 19, "end": 34, "confidence": "format_match"}]}
+{"id": "eval_055", "text": "UPI preet@okaxis and rahul@ybl both failed.", "expected_detections": [{"entity_type": "UPI", "start": 4, "end": 16, "confidence": "context_supported"}, {"entity_type": "UPI", "start": 21, "end": 30, "confidence": "context_supported"}]}
+{"id": "eval_056", "text": "First a/c 123456789012 and second account no 987654321098.", "expected_detections": [{"entity_type": "BANK_ACCOUNT", "start": 10, "end": 22, "confidence": "context_supported"}, {"entity_type": "BANK_ACCOUNT", "start": 45, "end": 57, "confidence": "context_supported"}]}
+{"id": "eval_057", "text": "PAN QWERT1234Z, Aadhaar 1234 5678 9012, phone 9876543210.", "expected_detections": [{"entity_type": "PAN", "start": 4, "end": 14, "confidence": "context_supported"}, {"entity_type": "AADHAAR", "start": 24, "end": 38, "confidence": "context_supported"}, {"entity_type": "PHONE", "start": 46, "end": 56, "confidence": "context_supported"}]}
+{"id": "eval_058", "text": "PAN QWERT1234Z, UPI preet@okaxis, bank account 12345678901.", "expected_detections": [{"entity_type": "PAN", "start": 4, "end": 14, "confidence": "context_supported"}, {"entity_type": "UPI", "start": 20, "end": 32, "confidence": "context_supported"}, {"entity_type": "BANK_ACCOUNT", "start": 47, "end": 58, "confidence": "context_supported"}]}
+{"id": "eval_059", "text": "My PAN is QWERT1234Z, Aadhaar is 1234 5678 9012, phone is 9876543210, UPI is preet@okaxis and bank account is 12345678901.", "expected_detections": [{"entity_type": "PAN", "start": 10, "end": 20, "confidence": "context_supported"}, {"entity_type": "AADHAAR", "start": 33, "end": 47, "confidence": "context_supported"}, {"entity_type": "PHONE", "start": 58, "end": 68, "confidence": "context_supported"}, {"entity_type": "UPI", "start": 77, "end": 89, "confidence": "context_supported"}, {"entity_type": "BANK_ACCOUNT", "start": 110, "end": 121, "confidence": "context_supported"}]}
+{"id": "eval_060", "text": "Repeated PAN QWERT1234Z and again QWERT1234Z.", "expected_detections": [{"entity_type": "PAN", "start": 13, "end": 23, "confidence": "context_supported"}, {"entity_type": "PAN", "start": 34, "end": 44, "confidence": "context_supported"}]}
+{"id": "eval_061", "text": "Mobile 9876543210, Account No 123456789012.", "expected_detections": [{"entity_type": "PHONE", "start": 7, "end": 17, "confidence": "context_supported"}, {"entity_type": "BANK_ACCOUNT", "start": 30, "end": 42, "confidence": "context_supported"}]}
+{"id": "eval_062", "text": "Aadhaar 1234-5678-9012 and Aadhaar 9876-5432-1098.", "expected_detections": [{"entity_type": "AADHAAR", "start": 8, "end": 22, "confidence": "context_supported"}, {"entity_type": "AADHAAR", "start": 35, "end": 49, "confidence": "context_supported"}]}
+{"id": "eval_063", "text": "Phone 9876543210, UPI 9876543210@ybl.", "expected_detections": [{"entity_type": "PHONE", "start": 6, "end": 16, "confidence": "context_supported"}, {"entity_type": "UPI", "start": 22, "end": 36, "confidence": "context_supported"}]}
+{"id": "eval_064", "text": "PAN ZXCVB1234M, phone 8877665544, VPA amit@paytm.", "expected_detections": [{"entity_type": "PAN", "start": 4, "end": 14, "confidence": "context_supported"}, {"entity_type": "PHONE", "start": 22, "end": 32, "confidence": "context_supported"}, {"entity_type": "UPI", "start": 38, "end": 48, "confidence": "context_supported"}]}
+{"id": "eval_065", "text": "Khata 12345678901234 and PAN ASDFG4321H.", "expected_detections": [{"entity_type": "BANK_ACCOUNT", "start": 6, "end": 20, "confidence": "context_supported"}, {"entity_type": "PAN", "start": 29, "end": 39, "confidence": "context_supported"}]}
+{"id": "eval_066", "text": "Aadhaar 111122223333, Mobile +91 99887 76655.", "expected_detections": [{"entity_type": "AADHAAR", "start": 8, "end": 20, "confidence": "context_supported"}, {"entity_type": "PHONE", "start": 29, "end": 44, "confidence": "context_supported"}]}
+{"id": "eval_067", "text": "UPI preet@okaxis, account 998877665544.", "expected_detections": [{"entity_type": "UPI", "start": 4, "end": 16, "confidence": "context_supported"}, {"entity_type": "BANK_ACCOUNT", "start": 26, "end": 38, "confidence": "context_supported"}]}
+{"id": "eval_068", "text": "PAN QWERT1234Z, ABCDE1234F, and HJKLM5678P.", "expected_detections": [{"entity_type": "PAN", "start": 4, "end": 14, "confidence": "context_supported"}, {"entity_type": "PAN", "start": 16, "end": 26, "confidence": "context_supported"}, {"entity_type": "PAN", "start": 32, "end": 42, "confidence": "context_supported"}]}
+{"id": "eval_069", "text": "Phones: 9876543210, 8765432109, 7654321098.", "expected_detections": [{"entity_type": "PHONE", "start": 8, "end": 18, "confidence": "context_supported"}, {"entity_type": "PHONE", "start": 20, "end": 30, "confidence": "context_supported"}, {"entity_type": "PHONE", "start": 32, "end": 42, "confidence": "context_supported"}]}
+{"id": "eval_070", "text": "UPIs: preet@okaxis, neha@ybl, ravi@oksbi.", "expected_detections": [{"entity_type": "UPI", "start": 6, "end": 18, "confidence": "context_supported"}, {"entity_type": "UPI", "start": 20, "end": 28, "confidence": "context_supported"}, {"entity_type": "UPI", "start": 30, "end": 40, "confidence": "context_supported"}]}
+{"id": "eval_071", "text": "PAN QWERT1234Z, Aadhaar 1234 5678 9012, Account 998877665544, Phone 9876543210.", "expected_detections": [{"entity_type": "PAN", "start": 4, "end": 14, "confidence": "context_supported"}, {"entity_type": "AADHAAR", "start": 24, "end": 38, "confidence": "context_supported"}, {"entity_type": "BANK_ACCOUNT", "start": 48, "end": 60, "confidence": "context_supported"}, {"entity_type": "PHONE", "start": 68, "end": 78, "confidence": "context_supported"}]}
+{"id": "eval_072", "text": "Aadhaar 223344556677 and bank account 334455667788.", "expected_detections": [{"entity_type": "AADHAAR", "start": 8, "end": 20, "confidence": "context_supported"}, {"entity_type": "BANK_ACCOUNT", "start": 38, "end": 50, "confidence": "context_supported"}]}
+{"id": "eval_073", "text": "Mob 919876543210 and UPI preet@okaxis.", "expected_detections": [{"entity_type": "PHONE", "start": 4, "end": 16, "confidence": "context_supported"}, {"entity_type": "UPI", "start": 25, "end": 37, "confidence": "context_supported"}]}
+{"id": "eval_074", "text": "PAN pqrst1234l and khata no 12345678901.", "expected_detections": [{"entity_type": "PAN", "start": 4, "end": 14, "confidence": "context_supported"}, {"entity_type": "BANK_ACCOUNT", "start": 28, "end": 39, "confidence": "context_supported"}]}
+{"id": "eval_075", "text": "Phone 09876543210, Aadhaar 1234-5678-9012, UPI rahul@paytm.", "expected_detections": [{"entity_type": "PHONE", "start": 6, "end": 17, "confidence": "context_supported"}, {"entity_type": "AADHAAR", "start": 27, "end": 41, "confidence": "context_supported"}, {"entity_type": "UPI", "start": 47, "end": 58, "confidence": "context_supported"}]}
+{"id": "eval_076", "text": "PAN:\nQWERT1234Z", "expected_detections": [{"entity_type": "PAN", "start": 5, "end": 15, "confidence": "context_supported"}]}
+{"id": "eval_077", "text": "Aadhaar Number:\n1234 5678 9012", "expected_detections": [{"entity_type": "AADHAAR", "start": 16, "end": 30, "confidence": "context_supported"}]}
+{"id": "eval_078", "text": "Mobile:\n9876543210", "expected_detections": [{"entity_type": "PHONE", "start": 8, "end": 18, "confidence": "context_supported"}]}
+{"id": "eval_079", "text": "UPI ID:\npreet@okaxis", "expected_detections": [{"entity_type": "UPI", "start": 8, "end": 20, "confidence": "context_supported"}]}
+{"id": "eval_080", "text": "Account Details:\n123456789012", "expected_detections": [{"entity_type": "BANK_ACCOUNT", "start": 17, "end": 29, "confidence": "context_supported"}]}
+{"id": "eval_081", "text": "Bank Account Details:\nHolder: Preet\nBranch: Surat\n123456789012", "expected_detections": [{"entity_type": "BANK_ACCOUNT", "start": 50, "end": 62, "confidence": "context_supported"}]}
+{"id": "eval_082", "text": "Bank Name: HDFC Bank\nCustomer: Preet\nBranch: Surat\nIssue: Balance issue\n\nAccount Details:\n123456789012", "expected_detections": [{"entity_type": "BANK_ACCOUNT", "start": 90, "end": 102, "confidence": "context_supported"}]}
+{"id": "eval_083", "text": "Bank Name: SBI\nCustomer: Rahul\n\nPAN Details:\nQWERT1234Z\n\nMobile Details:\n9876543210", "expected_detections": [{"entity_type": "PAN", "start": 45, "end": 55, "confidence": "context_supported"}, {"entity_type": "PHONE", "start": 73, "end": 83, "confidence": "context_supported"}]}
+{"id": "eval_084", "text": "Bhai mera PAN QWERT1234Z hai aur mobile no 9876543210 hai.", "expected_detections": [{"entity_type": "PAN", "start": 14, "end": 24, "confidence": "context_supported"}, {"entity_type": "PHONE", "start": 43, "end": 53, "confidence": "context_supported"}]}
+{"id": "eval_085", "text": "Sir ji, mera khata number:\n123456789012\ncheck kar do.", "expected_detections": [{"entity_type": "BANK_ACCOUNT", "start": 27, "end": 39, "confidence": "context_supported"}]}
+{"id": "eval_086", "text": "मेरा PAN:\nQWERT1234Z\nमेरा आधार:\n1234 5678 9012", "expected_detections": [{"entity_type": "PAN", "start": 10, "end": 20, "confidence": "context_supported"}, {"entity_type": "AADHAAR", "start": 32, "end": 46, "confidence": "context_supported"}]}
+{"id": "eval_087", "text": "Account Number:\nPlease verify below\n123456789012", "expected_detections": [{"entity_type": "BANK_ACCOUNT", "start": 36, "end": 48, "confidence": "context_supported"}]}
+{"id": "eval_088", "text": "UID No:\nPlease check\n1234 5678 9012", "expected_detections": [{"entity_type": "AADHAAR", "start": 21, "end": 35, "confidence": "context_supported"}]}
+{"id": "eval_089", "text": "Bank Name: ICICI\r\nAccount Details:\r\n123456789012\r\nThanks", "expected_detections": [{"entity_type": "BANK_ACCOUNT", "start": 36, "end": 48, "confidence": "context_supported"}]}
+{"id": "eval_090", "text": "Customer: Neha\nPAN:\nABCDE1234F\nUPI ID:\nneha@ybl", "expected_detections": [{"entity_type": "PAN", "start": 20, "end": 30, "confidence": "context_supported"}, {"entity_type": "UPI", "start": 39, "end": 47, "confidence": "context_supported"}]}
+{"id": "eval_091", "text": "Account Details:\n123456789012\n\nBank Account Details:\n987654321098", "expected_detections": [{"entity_type": "BANK_ACCOUNT", "start": 17, "end": 29, "confidence": "context_supported"}, {"entity_type": "BANK_ACCOUNT", "start": 53, "end": 65, "confidence": "context_supported"}]}
+{"id": "eval_092", "text": "Bhai adhar no:\n1234-5678-9012\njaldi link karo.", "expected_detections": [{"entity_type": "AADHAAR", "start": 15, "end": 29, "confidence": "context_supported"}]}
+{"id": "eval_093", "text": "WhatsApp Number:\n+91 98765 43210", "expected_detections": [{"entity_type": "PHONE", "start": 17, "end": 32, "confidence": "context_supported"}]}
+{"id": "eval_094", "text": "Payment ID:\nrahul@okaxis", "expected_detections": [{"entity_type": "UPI", "start": 12, "end": 24, "confidence": "context_supported"}]}
+{"id": "eval_095", "text": "PAN Card:\nLMNOP1234Q\nMobile:\n8765432109\nAccount Details:\n112233445566", "expected_detections": [{"entity_type": "PAN", "start": 10, "end": 20, "confidence": "context_supported"}, {"entity_type": "PHONE", "start": 29, "end": 39, "confidence": "context_supported"}, {"entity_type": "BANK_ACCOUNT", "start": 57, "end": 69, "confidence": "context_supported"}]}
+{"id": "eval_096", "text": "Arre yaar mera mobile 98765 43210 hai aur UPI preet@okaxis hai.", "expected_detections": [{"entity_type": "PHONE", "start": 22, "end": 33, "confidence": "context_supported"}, {"entity_type": "UPI", "start": 46, "end": 58, "confidence": "context_supported"}]}
+{"id": "eval_097", "text": "Madam, account no 12345678901234 par NEFT nahi aaya.", "expected_detections": [{"entity_type": "BANK_ACCOUNT", "start": 18, "end": 32, "confidence": "context_supported"}]}
+{"id": "eval_098", "text": "Hello, my PAN QWERT1234Z is not linking with demat.", "expected_detections": [{"entity_type": "PAN", "start": 14, "end": 24, "confidence": "context_supported"}]}
+{"id": "eval_099", "text": "Bank: Axis Bank\nBranch: Pune\nIssue: Card blocked\n\nPAN:\nQWERT1234Z\n\nAccount Details:\n123456789012", "expected_detections": [{"entity_type": "PAN", "start": 55, "end": 65, "confidence": "context_supported"}, {"entity_type": "BANK_ACCOUNT", "start": 84, "end": 96, "confidence": "context_supported"}]}
+{"id": "eval_100", "text": "Sir, a/c no:\n1234-5678-9012\nfreeze ho gaya.", "expected_detections": [{"entity_type": "BANK_ACCOUNT", "start": 13, "end": 27, "confidence": "context_supported"}]}
+{"id": "eval_101", "text": "Hello, I need help with my account.", "expected_detections": []}
+{"id": "eval_102", "text": "My email is person@gmail.com.", "expected_detections": []}
+{"id": "eval_103", "text": "Please reply to support@company.in.", "expected_detections": []}
+{"id": "eval_104", "text": "Reference Number: 123456789012", "expected_detections": []}
+{"id": "eval_105", "text": "Bank Name: HDFC Bank\nReference Number: 123456789012", "expected_detections": []}
+{"id": "eval_106", "text": "Bank Name: HDFC Bank\nCustomer: Preet\nReference Number:\n123456789012", "expected_detections": []}
+{"id": "eval_107", "text": "Transaction ID: 123456789012", "expected_detections": []}
+{"id": "eval_108", "text": "Order ID: 987654321098", "expected_detections": []}
+{"id": "eval_109", "text": "UTR: 123456789012", "expected_detections": []}
+{"id": "eval_110", "text": "IFSC: HDFC0001234", "expected_detections": []}
+{"id": "eval_111", "text": "My IFSC code is SBIN0004567 and branch is Surat.", "expected_detections": []}
+{"id": "eval_112", "text": "The reference number is 1234567890123456.", "expected_detections": []}
+{"id": "eval_113", "text": "Bank Details:\nBranch: Surat\nCustomer: Preet\nReference ID: 123456789012", "expected_detections": []}
+{"id": "eval_114", "text": "Mera account check karna hai, app login nahi ho raha.", "expected_detections": []}
+{"id": "eval_115", "text": "How do I reset my UPI PIN?", "expected_detections": []}
+{"id": "eval_116", "text": "Please explain how to apply for a new PAN card.", "expected_detections": []}
+{"id": "eval_117", "text": "Aadhaar seeding status kaise check karte hain?", "expected_detections": []}
+{"id": "eval_118", "text": "Maine kal Rs 5000 ATM se nikale.", "expected_detections": []}
+{"id": "eval_119", "text": "Branch timings kya hain Saturday ko?", "expected_detections": []}
+{"id": "eval_120", "text": "Cheque book apply ki thi 10/12/2026 ko.", "expected_detections": []}
+{"id": "eval_121", "text": "My email is preet@okaxis.com please check.", "expected_detections": []}
+{"id": "eval_122", "text": "Unsupported handle rahul@unknownbank.", "expected_detections": []}
+{"id": "eval_123", "text": "Short number 987654321 is incomplete.", "expected_detections": []}
+{"id": "eval_124", "text": "Invalid PAN QWER1234Z or QWERT123Z.", "expected_detections": []}
+{"id": "eval_125", "text": "Embedded XQWERT1234Z9 should not match.", "expected_detections": []}
+{"id": "eval_126", "text": "Long digit sequence 12345678901234567890 is not an account.", "expected_detections": []}
+{"id": "eval_127", "text": "Account number 12345678 is too short.", "expected_detections": []}
+{"id": "eval_128", "text": "My bank account is active and working.", "expected_detections": []}
+{"id": "eval_129", "text": "OTP: 123456", "expected_detections": []}
+{"id": "eval_130", "text": "Pincode: 395007", "expected_detections": []}
+{"id": "eval_131", "text": "My number is 123456789012.", "expected_detections": [{"entity_type": "POSSIBLE_AADHAAR", "start": 13, "end": 25, "confidence": "needs_review"}]}
+{"id": "eval_132", "text": "Code 456789012345 received.", "expected_detections": [{"entity_type": "POSSIBLE_AADHAAR", "start": 5, "end": 17, "confidence": "needs_review"}]}
+{"id": "eval_133", "text": "Please check 9876 5432 1098.", "expected_detections": [{"entity_type": "POSSIBLE_AADHAAR", "start": 13, "end": 27, "confidence": "needs_review"}]}
+{"id": "eval_134", "text": "Value: 2345-6789-0123", "expected_detections": [{"entity_type": "POSSIBLE_AADHAAR", "start": 7, "end": 21, "confidence": "needs_review"}]}
+{"id": "eval_135", "text": "I ordered 123456789012 items.", "expected_detections": [{"entity_type": "POSSIBLE_AADHAAR", "start": 10, "end": 22, "confidence": "needs_review"}]}
+{"id": "eval_136", "text": "Bank Name: HDFC Bank\n123456789012", "expected_detections": [{"entity_type": "POSSIBLE_AADHAAR", "start": 21, "end": 33, "confidence": "needs_review"}]}
+{"id": "eval_137", "text": "Customer Details:\n345678901234", "expected_detections": [{"entity_type": "POSSIBLE_AADHAAR", "start": 18, "end": 30, "confidence": "needs_review"}]}
+{"id": "eval_138", "text": "First 123456789012 and second 9876 5432 1098.", "expected_detections": [{"entity_type": "POSSIBLE_AADHAAR", "start": 6, "end": 18, "confidence": "needs_review"}, {"entity_type": "POSSIBLE_AADHAAR", "start": 30, "end": 44, "confidence": "needs_review"}]}
+{"id": "eval_139", "text": "Aadhaar:\n\n123456789012", "expected_detections": [{"entity_type": "POSSIBLE_AADHAAR", "start": 10, "end": 22, "confidence": "needs_review"}]}
+{"id": "eval_140", "text": "Bhai ye number 567890123456 check karo.", "expected_detections": [{"entity_type": "POSSIBLE_AADHAAR", "start": 15, "end": 27, "confidence": "needs_review"}]}
+{"id": "eval_141", "text": "ID: 6789 0123 4567", "expected_detections": [{"entity_type": "POSSIBLE_AADHAAR", "start": 4, "end": 18, "confidence": "needs_review"}]}
+{"id": "eval_142", "text": "7890-1234-5678", "expected_detections": [{"entity_type": "POSSIBLE_AADHAAR", "start": 0, "end": 14, "confidence": "needs_review"}]}
+{"id": "eval_143", "text": "Details:\n890123456789", "expected_detections": [{"entity_type": "POSSIBLE_AADHAAR", "start": 9, "end": 21, "confidence": "needs_review"}]}
+{"id": "eval_144", "text": "Mera 1122 3344 5566 hai.", "expected_detections": [{"entity_type": "POSSIBLE_AADHAAR", "start": 5, "end": 19, "confidence": "needs_review"}]}
+{"id": "eval_145", "text": "Check 2233-4455-6677 status.", "expected_detections": [{"entity_type": "POSSIBLE_AADHAAR", "start": 6, "end": 20, "confidence": "needs_review"}]}
+{"id": "eval_146", "text": "334455667788", "expected_detections": [{"entity_type": "POSSIBLE_AADHAAR", "start": 0, "end": 12, "confidence": "needs_review"}]}
+{"id": "eval_147", "text": "Note: 445566778899", "expected_detections": [{"entity_type": "POSSIBLE_AADHAAR", "start": 6, "end": 18, "confidence": "needs_review"}]}
+{"id": "eval_148", "text": "Branch: Surat\n556677889900", "expected_detections": [{"entity_type": "POSSIBLE_AADHAAR", "start": 14, "end": 26, "confidence": "needs_review"}]}
+{"id": "eval_149", "text": "Issue: login failed\n667788990011", "expected_detections": [{"entity_type": "POSSIBLE_AADHAAR", "start": 20, "end": 32, "confidence": "needs_review"}]}
+{"id": "eval_150", "text": "Number 7788 9900 1122", "expected_detections": [{"entity_type": "POSSIBLE_AADHAAR", "start": 7, "end": 21, "confidence": "needs_review"}]}

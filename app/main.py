@@ -28,6 +28,11 @@ def evidence_page() -> FileResponse:
     return FileResponse(STATIC_DIR / "evidence.html")
 
 
+@app.get("/evaluation", include_in_schema=False)
+def evaluation_page() -> FileResponse:
+    return FileResponse(STATIC_DIR / "evaluation.html")
+
+
 @app.get("/health")
 def health_check() -> dict[str, str]:
     return {"status": "ok", "project": "DPDP Shield"}

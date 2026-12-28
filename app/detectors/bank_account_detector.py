@@ -62,7 +62,7 @@ def find_bank_account_candidates_with_reasons(text: str) -> list[dict[str, int |
         same_line_matches = [
             m
             for m in _SAME_LINE_CONTEXT_PATTERN.finditer(line)
-            if not _has_negative_before(line, m.start("number"))
+            if not _NEGATIVE_CONTEXT_PATTERN.search(line[m.start() : m.start("number")])
         ]
 
         if same_line_matches:

@@ -29,9 +29,19 @@ def test_evidence_page_loads_with_sources_and_disclaimer():
 def test_static_css_js_and_evidence_images_available():
     assert client.get("/static/style.css").status_code == 200
     assert client.get("/static/app.js").status_code == 200
+    assert client.get("/static/evaluation.js").status_code == 200
+    assert client.get("/static/evaluation-results.json").status_code == 200
     assert client.get("/static/evidence/dpdp-act-section-8.png").status_code == 200
     assert client.get("/static/evidence/dpdp-rules-rule-6.png").status_code == 200
     assert client.get("/static/evidence/commencement-notification.png").status_code == 200
+
+
+def test_evaluation_page_loads_with_table_and_limitations():
+    response = client.get("/evaluation")
+    assert response.status_code == 200
+    assert "Detection Evaluation" in response.text
+    assert 'id="metricsBody"' in response.text
+    assert "Methodology and limitations" in response.text
 
 
 def test_existing_health_and_scan_api_still_work():
