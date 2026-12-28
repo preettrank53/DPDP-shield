@@ -39,3 +39,4 @@ class GatewayResponse(BaseModel):
     masked_messages: list[GatewayMessage]
     total_detections: int
     provider_status: str
+    ai_response: str | None = None

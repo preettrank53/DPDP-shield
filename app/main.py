@@ -1,8 +1,11 @@
 from pathlib import Path
 
+from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+
+load_dotenv()
 
 from app.api.routes.gateway import router as gateway_router
 from app.api.routes.scan import router as scan_router

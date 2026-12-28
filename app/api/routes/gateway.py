@@ -1,5 +1,11 @@
 from fastapi import APIRouter, Depends, HTTPException, Request
 
+from app.providers.gemini_provider import (
+    ProviderAuthError,
+    ProviderConfigError,
+    ProviderServerError,
+    ProviderTimeoutError,
+)
 from app.safety.output_validator import MaskValidationError
 from app.schemas.gateway import GatewayRequest, GatewayResponse
 from app.security.auth import verify_api_key
@@ -43,3 +49,11 @@ def gateway_endpoint(payload: GatewayRequest) -> GatewayResponse:
             status_code=500,
             detail="Unable to safely process gateway request.",
         ) from exc
+    except ProviderConfigError as exc:
+        raise HTTPException(status_code=503, detail="AI provider is not configured.") from exc
+    except ProviderAuthError as exc:
+        raise HTTPException(status_code=502, detail="AI provider authentication failed.") from exc
+    except ProviderTimeoutError as exc:
+        raise HTTPException(status_code=504, detail="AI provider request timed out.") from exc
+    except ProviderServerError as exc:
+        raise HTTPException(status_code=502, detail="AI provider is currently unavailable.") from exc

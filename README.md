@@ -87,9 +87,10 @@ DPDP Shield combines **rule-based Indian PII detectors** (regex + context rules)
 
 ## AI Privacy Gateway (`POST /v1/gateway`)
 
-`POST /v1/gateway` accepts a multi-turn AI conversation (`messages` with `system`, `user`, or `assistant` roles and plain string `content`) plus a `domain` profile (`fintech`, `healthcare`, or `general_support`), scans and masks **every** message in the history, runs safety validation, and returns the cleaned conversation ready for an AI provider.
+`POST /v1/gateway` accepts a multi-turn AI conversation (`messages` with `system`, `user`, or `assistant` roles and plain string `content`) plus a `domain` profile (`fintech`, `healthcare`, or `general_support`), scans and masks **every** message in the history, runs safety validation, forwards **only** the masked conversation to **Google Gemini** (`google-genai`), and returns the AI response.
 
 - **Authentication:** Requires an `X-API-Key` header matching the `DPDP_API_KEY` environment variable (validated with constant-time comparison). Set `DPDP_API_KEY` in your environment or `.env` (see `.env.example`).
+- **Gemini Configuration:** Set `GEMINI_API_KEY` and `GEMINI_MODEL` (defaults to `gemini-2.5-flash`) in your environment or `.env`. Never commit `.env` or expose API keys in frontend JavaScript.
 - **Rate Limiting & Size Limits:** Defaults to 30 requests per 60 seconds (`DPDP_RATE_LIMIT_MAX` / `DPDP_RATE_LIMIT_WINDOW`) and a 64 KB (`65,536` byte) request body limit.
 - **Public Demo Pages:** `/`, `/evidence`, `/evaluation`, `/health`, `/docs`, and `POST /v1/scan` remain open for local demonstration without an API key.
 
@@ -109,7 +110,7 @@ DPDP Shield combines **rule-based Indian PII detectors** (regex + context rules)
 **Example Response:**
 ```json
 {
-  "status": "masked_and_ready",
+  "status": "completed",
   "domain": "fintech",
   "masked_messages": [
     {
@@ -118,10 +119,10 @@ DPDP Shield combines **rule-based Indian PII detectors** (regex + context rules)
     }
   ],
   "total_detections": 2,
-  "provider_status": "not_connected"
+  "provider_status": "connected",
+  "ai_response": "..."
 }
 ```
-*Current limitation: `provider_status` is `"not_connected"`—no external AI provider is connected yet.*
 
 ## Automated Tests
 

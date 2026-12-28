@@ -2,7 +2,15 @@ from fastapi.testclient import TestClient
 import pytest
 
 from app.main import app
+from app.providers.gemini_provider import (
+    ProviderAuthError,
+    ProviderConfigError,
+    ProviderServerError,
+    ProviderTimeoutError,
+    generate_gemini_response,
+)
 from app.safety.output_validator import MaskValidationError
+from app.schemas.gateway import GatewayMessage
 from app.security.rate_limiter import gateway_rate_limiter
 
 client = TestClient(app)
@@ -17,6 +25,12 @@ def configure_gateway_security(monkeypatch):
     gateway_rate_limiter.max_requests = 30
     gateway_rate_limiter.window_seconds = 60
     gateway_rate_limiter.reset()
+
+    # Default mock so pytest never requires a live Gemini API key
+    monkeypatch.setattr(
+        "app.services.gateway_service.generate_gemini_response",
+        lambda _masked_messages: "Mocked Gemini reply.",
+    )
 
 
 def test_gateway_missing_api_key_returns_401():
@@ -65,14 +79,21 @@ def test_gateway_rate_limit_blocks_excessive_requests():
 
 
 def test_gateway_rejects_oversized_request():
-    # Exceed 65,536 byte raw body limit
     huge_payload = {"messages": [{"role": "user", "content": "a" * 9000} for _ in range(8)]}
     response = client.post("/v1/gateway", headers=AUTH_HEADERS, json=huge_payload)
     assert response.status_code == 413
     assert response.json() == {"detail": "Request payload too large."}
 
 
-def test_gateway_single_message_masks_person_and_pan():
+def test_gateway_single_message_masks_person_and_pan_and_returns_ai_response(monkeypatch):
+    sent_to_provider: list[list[GatewayMessage]] = []
+
+    def spy_provider(masked_messages: list[GatewayMessage]) -> str:
+        sent_to_provider.append(masked_messages)
+        return "I can help with your PAN question."
+
+    monkeypatch.setattr("app.services.gateway_service.generate_gemini_response", spy_provider)
+
     response = client.post(
         "/v1/gateway",
         headers=AUTH_HEADERS,
@@ -85,18 +106,32 @@ def test_gateway_single_message_masks_person_and_pan():
     )
     assert response.status_code == 200
     data = response.json()
-    assert data["status"] == "masked_and_ready"
+    assert data["status"] == "completed"
     assert data["domain"] == "fintech"
-    assert data["provider_status"] == "not_connected"
+    assert data["provider_status"] == "connected"
     assert data["total_detections"] == 2
+    assert data["ai_response"] == "I can help with your PAN question."
     assert data["masked_messages"] == [
         {"role": "user", "content": "My name is [PERSON_1] and my PAN is [PAN_1]"}
     ]
+
+    assert len(sent_to_provider) == 1
+    assert sent_to_provider[0][0].content == "My name is [PERSON_1] and my PAN is [PAN_1]"
+    assert "Rahul" not in sent_to_provider[0][0].content
+    assert "ABCDE1234F" not in sent_to_provider[0][0].content
     assert "Rahul" not in response.text
     assert "ABCDE1234F" not in response.text
 
 
-def test_gateway_scans_older_and_latest_messages_in_conversation():
+def test_gateway_scans_and_masks_older_and_latest_messages_before_provider(monkeypatch):
+    sent_to_provider: list[list[GatewayMessage]] = []
+
+    def spy_provider(masked_messages: list[GatewayMessage]) -> str:
+        sent_to_provider.append(masked_messages)
+        return "Thanks, I received your masked details."
+
+    monkeypatch.setattr("app.services.gateway_service.generate_gemini_response", spy_provider)
+
     response = client.post(
         "/v1/gateway",
         headers=AUTH_HEADERS,
@@ -115,6 +150,14 @@ def test_gateway_scans_older_and_latest_messages_in_conversation():
     assert data["total_detections"] == 2
     assert data["masked_messages"][1]["content"] == "My PAN is [PAN_1]."
     assert data["masked_messages"][3]["content"] == "My phone is [PHONE_1]."
+
+    forwarded_texts = [m.content for m in sent_to_provider[0]]
+    assert forwarded_texts == [
+        "You are a helpful banking assistant.",
+        "My PAN is [PAN_1].",
+        "Please share your mobile number.",
+        "My phone is [PHONE_1].",
+    ]
     assert "ABCDE1234F" not in response.text
     assert "9876543210" not in response.text
 
@@ -157,7 +200,8 @@ def test_gateway_no_pii_present():
     assert response.status_code == 200
     data = response.json()
     assert data["total_detections"] == 0
-    assert data["provider_status"] == "not_connected"
+    assert data["provider_status"] == "connected"
+    assert data["ai_response"] == "Mocked Gemini reply."
     assert data["masked_messages"] == [
         {"role": "user", "content": "What are your branch timings?"}
     ]
@@ -243,7 +287,16 @@ def test_gateway_fails_closed_on_safety_validation_error(monkeypatch):
     def fail_validation(_orig, _dets, _masked):
         raise MaskValidationError("Simulated failure")
 
+    called = False
+
+    def spy_provider(_msgs):
+        nonlocal called
+        called = True
+        return "Should not run"
+
     monkeypatch.setattr("app.services.scan_service.validate_masked_output", fail_validation)
+    monkeypatch.setattr("app.services.gateway_service.generate_gemini_response", spy_provider)
+
     secret = "My PAN is ABCDE1234F"
     response = client.post(
         "/v1/gateway",
@@ -252,5 +305,49 @@ def test_gateway_fails_closed_on_safety_validation_error(monkeypatch):
     )
     assert response.status_code == 500
     assert response.json() == {"detail": "Unable to safely process gateway request."}
+    assert called is False
     assert "ABCDE1234F" not in response.text
     assert secret not in response.text
+
+
+def test_gemini_provider_missing_api_key_raises_config_error(monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    with pytest.raises(ProviderConfigError):
+        generate_gemini_response([GatewayMessage(role="user", content="Hello")])
+
+
+def test_gateway_handles_provider_errors_safely(monkeypatch):
+    secret = "My PAN is ABCDE1234F"
+    payload = {"messages": [{"role": "user", "content": secret}]}
+
+    def raise_timeout(_msgs):
+        raise ProviderTimeoutError("AI provider request timed out.")
+
+    monkeypatch.setattr("app.services.gateway_service.generate_gemini_response", raise_timeout)
+    t_resp = client.post("/v1/gateway", headers=AUTH_HEADERS, json=payload)
+    assert t_resp.status_code == 504
+    assert "ABCDE1234F" not in t_resp.text
+
+    def raise_auth(_msgs):
+        raise ProviderAuthError("AI provider authentication failed.")
+
+    monkeypatch.setattr("app.services.gateway_service.generate_gemini_response", raise_auth)
+    a_resp = client.post("/v1/gateway", headers=AUTH_HEADERS, json=payload)
+    assert a_resp.status_code == 502
+    assert "ABCDE1234F" not in a_resp.text
+
+    def raise_server(_msgs):
+        raise ProviderServerError("AI provider is currently unavailable.")
+
+    monkeypatch.setattr("app.services.gateway_service.generate_gemini_response", raise_server)
+    s_resp = client.post("/v1/gateway", headers=AUTH_HEADERS, json=payload)
+    assert s_resp.status_code == 502
+    assert "ABCDE1234F" not in s_resp.text
+
+    def raise_config(_msgs):
+        raise ProviderConfigError("AI provider API key is not configured.")
+
+    monkeypatch.setattr("app.services.gateway_service.generate_gemini_response", raise_config)
+    c_resp = client.post("/v1/gateway", headers=AUTH_HEADERS, json=payload)
+    assert c_resp.status_code == 503
+    assert "ABCDE1234F" not in c_resp.text
