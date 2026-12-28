@@ -7,6 +7,7 @@ class AuditEventItem(BaseModel):
     domain: str
     provider: str
     detection_count: int
+    response_detection_count: int = 0
     request_status: str
     error_category: str | None = None
     created_at: str

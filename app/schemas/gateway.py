@@ -38,5 +38,7 @@ class GatewayResponse(BaseModel):
     domain: str
     masked_messages: list[GatewayMessage]
     total_detections: int
+    request_detection_count: int = 0
+    response_detection_count: int = 0
     provider_status: str
     ai_response: str | None = None

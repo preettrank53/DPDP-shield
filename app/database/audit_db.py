@@ -32,10 +32,19 @@ def init_audit_db(db_path: Path | str | None = None) -> None:
                 domain TEXT NOT NULL,
                 provider TEXT NOT NULL,
                 detection_count INTEGER NOT NULL,
+                response_detection_count INTEGER NOT NULL DEFAULT 0,
                 request_status TEXT NOT NULL,
                 error_category TEXT,
                 created_at TEXT NOT NULL
             )
             """
         )
+        columns = {
+            row["name"]
+            for row in conn.execute("PRAGMA table_info(audit_events)").fetchall()
+        }
+        if "response_detection_count" not in columns:
+            conn.execute(
+                "ALTER TABLE audit_events ADD COLUMN response_detection_count INTEGER NOT NULL DEFAULT 0"
+            )
         conn.commit()

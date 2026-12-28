@@ -16,6 +16,7 @@ def record_audit_event(
     domain: str,
     provider: str,
     detection_count: int,
+    response_detection_count: int = 0,
     request_status: str,
     error_category: str | None = None,
     db_path: Path | str | None = None,
@@ -33,17 +34,19 @@ def record_audit_event(
                     domain,
                     provider,
                     detection_count,
+                    response_detection_count,
                     request_status,
                     error_category,
                     created_at
                 )
-                VALUES (?, ?, ?, ?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     request_id,
                     domain,
                     provider,
                     detection_count,
+                    response_detection_count,
                     request_status,
                     error_category,
                     created_at,
@@ -67,7 +70,7 @@ def list_audit_events(
             rows = conn.execute(
                 """
                 SELECT id, request_id, domain, provider, detection_count,
-                       request_status, error_category, created_at
+                       response_detection_count, request_status, error_category, created_at
                 FROM audit_events
                 ORDER BY id DESC
                 LIMIT ? OFFSET ?

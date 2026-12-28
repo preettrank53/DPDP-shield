@@ -37,19 +37,27 @@ def process_gateway(
 ) -> GatewayResponse:
     profile = get_domain_profile(domain)
     masked_messages: list[GatewayMessage] = []
-    total_detections = 0
+    request_detection_count = 0
+    response_detection_count = 0
 
     try:
         for msg in messages:
             scan_result = process_scan(msg.content, domain=profile.name)
-            total_detections += scan_result.detection_count
+            request_detection_count += scan_result.detection_count
             masked_messages.append(
                 GatewayMessage(role=msg.role, content=scan_result.masked_text)
             )
 
         # Only validated masked_messages are ever passed to the external provider
         active_provider = provider_fn or generate_groq_response
-        ai_response = active_provider(masked_messages)
+        raw_ai_response = active_provider(masked_messages)
+
+        if raw_ai_response and raw_ai_response.strip():
+            response_scan = process_scan(raw_ai_response, domain=profile.name)
+            sanitized_response = response_scan.masked_text
+            response_detection_count = response_scan.detection_count
+        else:
+            sanitized_response = raw_ai_response
     except (
         MaskValidationError,
         ProviderConfigError,
@@ -60,7 +68,8 @@ def process_gateway(
         record_audit_event(
             domain=profile.name,
             provider=PROVIDER_NAME,
-            detection_count=total_detections,
+            detection_count=request_detection_count,
+            response_detection_count=response_detection_count,
             request_status="failed",
             error_category=_error_category_for(exc),
         )
@@ -69,7 +78,8 @@ def process_gateway(
     record_audit_event(
         domain=profile.name,
         provider=PROVIDER_NAME,
-        detection_count=total_detections,
+        detection_count=request_detection_count,
+        response_detection_count=response_detection_count,
         request_status="success",
         error_category=None,
     )
@@ -78,7 +88,9 @@ def process_gateway(
         status="completed",
         domain=profile.name,
         masked_messages=masked_messages,
-        total_detections=total_detections,
+        total_detections=request_detection_count,
+        request_detection_count=request_detection_count,
+        response_detection_count=response_detection_count,
         provider_status="connected",
-        ai_response=ai_response,
+        ai_response=sanitized_response,
     )
