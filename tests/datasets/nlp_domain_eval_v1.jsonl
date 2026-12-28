@@ -1,0 +1,24 @@
+{"id": "nlp_001", "domain": "fintech", "text": "My name is Rahul Sharma and I live in Ahmedabad. PAN: QWERT1234Z", "expected_nlp": [{"entity_type": "PERSON", "start": 11, "end": 23}, {"entity_type": "LOCATION", "start": 38, "end": 47}]}
+{"id": "nlp_002", "domain": "fintech", "text": "Priya Patel from Mumbai needs help with IFSC HDFC0001234.", "expected_nlp": [{"entity_type": "PERSON", "start": 0, "end": 11}, {"entity_type": "LOCATION", "start": 17, "end": 23}]}
+{"id": "nlp_003", "domain": "fintech", "text": "Amitabh Verma reported an issue from Pune.", "expected_nlp": [{"entity_type": "PERSON", "start": 0, "end": 13}, {"entity_type": "LOCATION", "start": 37, "end": 41}]}
+{"id": "nlp_004", "domain": "fintech", "text": "Sneha Joshi contacted support from Delhi.", "expected_nlp": [{"entity_type": "PERSON", "start": 0, "end": 11}, {"entity_type": "LOCATION", "start": 35, "end": 40}]}
+{"id": "nlp_005", "domain": "healthcare", "text": "Patient Rahul Sharma is admitted in Ahmedabad.", "expected_nlp": [{"entity_type": "PERSON", "start": 8, "end": 20}, {"entity_type": "LOCATION", "start": 36, "end": 45}]}
+{"id": "nlp_006", "domain": "healthcare", "text": "Dr. Meera Nair checked Neha Kulkarni in Bengaluru.", "expected_nlp": [{"entity_type": "PERSON", "start": 4, "end": 14}, {"entity_type": "PERSON", "start": 23, "end": 36}, {"entity_type": "LOCATION", "start": 40, "end": 49}]}
+{"id": "nlp_007", "domain": "healthcare", "text": "Vikram Desai visited City Hospital in Surat.", "expected_nlp": [{"entity_type": "PERSON", "start": 0, "end": 12}, {"entity_type": "LOCATION", "start": 38, "end": 43}]}
+{"id": "nlp_008", "domain": "healthcare", "text": "Ananya Rao lives in Hyderabad and needs Patient ID MRN123456.", "expected_nlp": [{"entity_type": "PERSON", "start": 0, "end": 10}, {"entity_type": "LOCATION", "start": 20, "end": 29}]}
+{"id": "nlp_009", "domain": "general_support", "text": "Amit Shah ordered from Surat with Order ID ORD123456.", "expected_nlp": [{"entity_type": "PERSON", "start": 0, "end": 9}, {"entity_type": "LOCATION", "start": 23, "end": 28}]}
+{"id": "nlp_010", "domain": "general_support", "text": "Rohan Mehta lives in Jaipur and his email is rohan@example.com.", "expected_nlp": [{"entity_type": "PERSON", "start": 0, "end": 11}, {"entity_type": "LOCATION", "start": 21, "end": 27}]}
+{"id": "nlp_011", "domain": "general_support", "text": "Kavita Iyer requested delivery in Chennai.", "expected_nlp": [{"entity_type": "PERSON", "start": 0, "end": 11}, {"entity_type": "LOCATION", "start": 34, "end": 41}]}
+{"id": "nlp_012", "domain": "general_support", "text": "Deepak Kapoor is calling from Kolkata about Customer ID CUST9988.", "expected_nlp": [{"entity_type": "PERSON", "start": 0, "end": 13}, {"entity_type": "LOCATION", "start": 30, "end": 37}]}
+{"id": "nlp_013", "domain": "fintech", "text": "Mera naam Rahul hai. Main Ahmedabad mein rehta hoon.", "expected_nlp": [{"entity_type": "PERSON", "start": 10, "end": 15}, {"entity_type": "LOCATION", "start": 26, "end": 35}]}
+{"id": "nlp_014", "domain": "fintech", "text": "Bhai Amit Surat se bol raha hai.", "expected_nlp": [{"entity_type": "PERSON", "start": 5, "end": 9}, {"entity_type": "LOCATION", "start": 10, "end": 15}]}
+{"id": "nlp_015", "domain": "general_support", "text": "Neha ka parcel Mumbai bhejna hai.", "expected_nlp": [{"entity_type": "PERSON", "start": 0, "end": 4}, {"entity_type": "LOCATION", "start": 15, "end": 21}]}
+{"id": "nlp_016", "domain": "healthcare", "text": "Patient Ramesh Delhi mein checkup karwana chahta hai.", "expected_nlp": [{"entity_type": "PERSON", "start": 8, "end": 14}, {"entity_type": "LOCATION", "start": 15, "end": 20}]}
+{"id": "nlp_017", "domain": "fintech", "text": "मेरा नाम राहुल है और मैं अहमदाबाद में रहता हूँ।", "expected_nlp": [{"entity_type": "PERSON", "start": 9, "end": 14}, {"entity_type": "LOCATION", "start": 25, "end": 33}]}
+{"id": "nlp_018", "domain": "general_support", "text": "अमित सूरत से ऑर्डर के बारे में पूछ रहे हैं।", "expected_nlp": [{"entity_type": "PERSON", "start": 0, "end": 4}, {"entity_type": "LOCATION", "start": 5, "end": 9}]}
+{"id": "nlp_019", "domain": "fintech", "text": "Please check my account balance.", "expected_nlp": []}
+{"id": "nlp_020", "domain": "fintech", "text": "Reference Number: 123456789012", "expected_nlp": []}
+{"id": "nlp_021", "domain": "healthcare", "text": "How do I download my medical report?", "expected_nlp": []}
+{"id": "nlp_022", "domain": "general_support", "text": "Order ID: ORD123456 is still pending.", "expected_nlp": []}
+{"id": "nlp_023", "domain": "general_support", "text": "Please reply to support@company.in.", "expected_nlp": []}
+{"id": "nlp_024", "domain": "fintech", "text": "What is the minimum savings balance?", "expected_nlp": []}

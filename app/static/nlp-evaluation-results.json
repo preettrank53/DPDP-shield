@@ -1,0 +1,37 @@
+{
+  "dataset_name": "nlp_domain_eval_v1",
+  "model": "spacy/en_core_web_sm via presidio-analyzer",
+  "evaluation_date": "2026-12-28",
+  "total_examples": 24,
+  "processing_time_ms": 598.34,
+  "overall": {
+    "tp": 24,
+    "fp": 5,
+    "fn": 13,
+    "precision": 0.8276,
+    "recall": 0.6486,
+    "f1": 0.7273
+  },
+  "per_type": {
+    "PERSON": {
+      "tp": 13,
+      "fp": 5,
+      "fn": 6,
+      "precision": 0.7222,
+      "recall": 0.6842,
+      "f1": 0.7027
+    },
+    "LOCATION": {
+      "tp": 11,
+      "fp": 0,
+      "fn": 7,
+      "precision": 1.0,
+      "recall": 0.6111,
+      "f1": 0.7586
+    }
+  },
+  "limitations": [
+    "en_core_web_sm is an English NLP model; recall drops on Roman Hinglish and Devanagari Hindi.",
+    "8B transformer models (such as COMI-LINGUA-NER) were not used locally due to 7.84 GB RAM limits."
+  ]
+}

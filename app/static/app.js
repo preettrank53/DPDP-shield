@@ -12,6 +12,7 @@ const EXAMPLES = {
 };
 
 const messageInput = document.getElementById("messageInput");
+const domainSelect = document.getElementById("domainSelect");
 const exampleSelect = document.getElementById("exampleSelect");
 const scanBtn = document.getElementById("scanBtn");
 const clearBtn = document.getElementById("clearBtn");
@@ -20,6 +21,7 @@ const copyBtn = document.getElementById("copyBtn");
 
 const errorBox = document.getElementById("errorBox");
 const resultsSection = document.getElementById("resultsSection");
+const selectedDomain = document.getElementById("selectedDomain");
 const totalDetections = document.getElementById("totalDetections");
 const detectedTypes = document.getElementById("detectedTypes");
 const typeCounts = document.getElementById("typeCounts");
@@ -50,6 +52,7 @@ function clearResults() {
 
 function renderResults(data) {
     clearError();
+    selectedDomain.textContent = data.domain || "fintech";
     totalDetections.textContent = String(data.detection_count);
     detectedTypes.textContent =
         data.detected_types.length > 0 ? data.detected_types.join(", ") : "None";
@@ -110,7 +113,7 @@ async function runScan() {
         const response = await fetch("/v1/scan", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ text })
+            body: JSON.stringify({ text, domain: domainSelect.value })
         });
 
         if (!response.ok) {

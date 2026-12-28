@@ -105,7 +105,7 @@ def test_overlap_ten_digit_bank_account_not_double_counted_as_phone():
 
 def test_false_positives_and_punctuation():
     assert process_scan("Contact me tomorrow").detection_count == 0
-    assert process_scan("My email is person@gmail.com").detection_count == 0
+    assert process_scan("My email is person@gmail.com").detected_types == ["EMAIL"]
     assert process_scan("The reference number is 1234567890123456").detection_count == 0
     assert process_scan("Mera account check karna hai").detection_count == 0
     assert process_scan("I ordered 123456789012 items").detected_types == ["POSSIBLE_AADHAAR"]

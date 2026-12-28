@@ -21,6 +21,15 @@
     <p>Paste an English, Hinglish, or Hindi message to detect supported Indian identifiers and mask them before sharing.</p>
 
     <div class="controls">
+        <label for="domainSelect">Select Business Domain:</label>
+        <select id="domainSelect">
+            <option value="fintech">Fintech</option>
+            <option value="healthcare">Healthcare</option>
+            <option value="general_support">General Customer Support</option>
+        </select>
+    </div>
+
+    <div class="controls">
         <label for="exampleSelect">Example messages:</label>
         <select id="exampleSelect">
             <option value="pan_phone">PAN and phone message</option>
@@ -46,6 +55,7 @@
 
     <div id="resultsSection" class="hidden">
         <h2>Detection summary</h2>
+        <p><strong>Selected domain:</strong> <span id="selectedDomain">-</span></p>
         <p><strong>Total detections:</strong> <span id="totalDetections">0</span></p>
         <p><strong>Detected types:</strong> <span id="detectedTypes">None</span></p>
         <p><strong>Count by type:</strong> <span id="typeCounts">None</span></p>

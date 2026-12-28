@@ -72,7 +72,7 @@ def score_predictions(
 
 def evaluate_dataset(
     dataset_path: Path = DEFAULT_DATASET_PATH,
-    detector_fn=detect_entities,
+    detector_fn=lambda text: detect_entities(text, include_nlp=False, include_email=False),
 ) -> dict[str, Any]:
     lines = [line for line in dataset_path.read_text(encoding="utf-8").splitlines() if line.strip()]
     totals_by_type = {etype: {"tp": 0, "fp": 0, "fn": 0} for etype in ENTITY_TYPES}

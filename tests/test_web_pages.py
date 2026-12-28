@@ -9,6 +9,7 @@ def test_scanner_page_loads():
     response = client.get("/")
     assert response.status_code == 200
     assert "DPDP Shield" in response.text
+    assert 'id="domainSelect"' in response.text
     assert 'id="messageInput"' in response.text
     assert 'id="scanBtn"' in response.text
     assert 'id="clearBtn"' in response.text

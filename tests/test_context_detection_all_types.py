@@ -88,10 +88,10 @@ def test_h_phone_and_bank_account_together_without_overlap():
 
 def test_i_upi_with_ordinary_email():
     res = process_scan("UPI: preet@okaxis\nEmail: preet@gmail.com")
-    assert res.detected_types == ["UPI"]
-    assert res.detection_count == 1
+    assert res.detected_types == ["UPI", "EMAIL"]
+    assert res.detection_count == 2
     assert res.detections[0].confidence == "context_supported"
-    assert res.masked_text == "UPI: [UPI_1]\nEmail: preet@gmail.com"
+    assert res.masked_text == "UPI: [UPI_1]\nEmail: [EMAIL_1]"
 
 
 def test_j_context_stops_at_new_field():
@@ -117,9 +117,11 @@ def test_five_plus_line_multiline_with_crlf_and_api_explanations():
     response = client.post("/v1/scan", json={"text": text})
     assert response.status_code == 200
     data = response.json()
-    assert data["detected_types"] == ["PAN", "PHONE", "UPI", "BANK_ACCOUNT"]
-    assert data["detection_count"] == 4
-    assert all(d["confidence"] == "context_supported" for d in data["detections"])
+    assert data["detected_types"] == ["PAN", "PHONE", "UPI", "BANK_ACCOUNT", "PERSON"]
+    assert data["detection_count"] == 5
+    assert all(
+        d["confidence"] in {"context_supported", "nlp_model"} for d in data["detections"]
+    )
     serialized = json.dumps(data["detections"])
     for secret in ("QWERT1234Z", "9876543210", "preet@okaxis", "123456789012"):
         assert secret not in serialized
