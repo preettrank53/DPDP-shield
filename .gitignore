@@ -13,3 +13,9 @@ __pycache__/
 
 # Pytest cache
 .pytest_cache/
+
+# Local SQLite database files
+data/
+*.db
+*.sqlite
+*.sqlite3

@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, Request
 
-from app.providers.gemini_provider import (
+from app.providers.groq_provider import (
     ProviderAuthError,
     ProviderConfigError,
     ProviderServerError,
@@ -10,6 +10,7 @@ from app.safety.output_validator import MaskValidationError
 from app.schemas.gateway import GatewayRequest, GatewayResponse
 from app.security.auth import verify_api_key
 from app.security.rate_limiter import enforce_gateway_rate_limit
+from app.services.audit_service import AuditLogError
 from app.services.gateway_service import process_gateway
 
 MAX_GATEWAY_BODY_BYTES = 65536
@@ -48,6 +49,11 @@ def gateway_endpoint(payload: GatewayRequest) -> GatewayResponse:
         raise HTTPException(
             status_code=500,
             detail="Unable to safely process gateway request.",
+        ) from exc
+    except AuditLogError as exc:
+        raise HTTPException(
+            status_code=500,
+            detail="Unable to record audit event safely.",
         ) from exc
     except ProviderConfigError as exc:
         raise HTTPException(status_code=503, detail="AI provider is not configured.") from exc

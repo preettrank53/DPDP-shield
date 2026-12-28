@@ -2,12 +2,12 @@ from fastapi.testclient import TestClient
 import pytest
 
 from app.main import app
-from app.providers.gemini_provider import (
+from app.providers.groq_provider import (
     ProviderAuthError,
     ProviderConfigError,
     ProviderServerError,
     ProviderTimeoutError,
-    generate_gemini_response,
+    generate_groq_response,
 )
 from app.safety.output_validator import MaskValidationError
 from app.schemas.gateway import GatewayMessage
@@ -20,16 +20,17 @@ AUTH_HEADERS = {"X-API-Key": TEST_API_KEY}
 
 
 @pytest.fixture(autouse=True)
-def configure_gateway_security(monkeypatch):
+def configure_gateway_security(monkeypatch, tmp_path):
     monkeypatch.setenv("DPDP_API_KEY", TEST_API_KEY)
+    monkeypatch.setenv("DPDP_AUDIT_DB_PATH", str(tmp_path / "gateway_test_audit.db"))
     gateway_rate_limiter.max_requests = 30
     gateway_rate_limiter.window_seconds = 60
     gateway_rate_limiter.reset()
 
-    # Default mock so pytest never requires a live Gemini API key
+    # Default mock so pytest never requires a live Groq API key
     monkeypatch.setattr(
-        "app.services.gateway_service.generate_gemini_response",
-        lambda _masked_messages: "Mocked Gemini reply.",
+        "app.services.gateway_service.generate_groq_response",
+        lambda _masked_messages: "Mocked Groq reply.",
     )
 
 
@@ -92,7 +93,7 @@ def test_gateway_single_message_masks_person_and_pan_and_returns_ai_response(mon
         sent_to_provider.append(masked_messages)
         return "I can help with your PAN question."
 
-    monkeypatch.setattr("app.services.gateway_service.generate_gemini_response", spy_provider)
+    monkeypatch.setattr("app.services.gateway_service.generate_groq_response", spy_provider)
 
     response = client.post(
         "/v1/gateway",
@@ -130,7 +131,7 @@ def test_gateway_scans_and_masks_older_and_latest_messages_before_provider(monke
         sent_to_provider.append(masked_messages)
         return "Thanks, I received your masked details."
 
-    monkeypatch.setattr("app.services.gateway_service.generate_gemini_response", spy_provider)
+    monkeypatch.setattr("app.services.gateway_service.generate_groq_response", spy_provider)
 
     response = client.post(
         "/v1/gateway",
@@ -201,7 +202,7 @@ def test_gateway_no_pii_present():
     data = response.json()
     assert data["total_detections"] == 0
     assert data["provider_status"] == "connected"
-    assert data["ai_response"] == "Mocked Gemini reply."
+    assert data["ai_response"] == "Mocked Groq reply."
     assert data["masked_messages"] == [
         {"role": "user", "content": "What are your branch timings?"}
     ]
@@ -295,7 +296,7 @@ def test_gateway_fails_closed_on_safety_validation_error(monkeypatch):
         return "Should not run"
 
     monkeypatch.setattr("app.services.scan_service.validate_masked_output", fail_validation)
-    monkeypatch.setattr("app.services.gateway_service.generate_gemini_response", spy_provider)
+    monkeypatch.setattr("app.services.gateway_service.generate_groq_response", spy_provider)
 
     secret = "My PAN is ABCDE1234F"
     response = client.post(
@@ -310,10 +311,10 @@ def test_gateway_fails_closed_on_safety_validation_error(monkeypatch):
     assert secret not in response.text
 
 
-def test_gemini_provider_missing_api_key_raises_config_error(monkeypatch):
-    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+def test_groq_provider_missing_api_key_raises_config_error(monkeypatch):
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
     with pytest.raises(ProviderConfigError):
-        generate_gemini_response([GatewayMessage(role="user", content="Hello")])
+        generate_groq_response([GatewayMessage(role="user", content="Hello")])
 
 
 def test_gateway_handles_provider_errors_safely(monkeypatch):
@@ -323,7 +324,7 @@ def test_gateway_handles_provider_errors_safely(monkeypatch):
     def raise_timeout(_msgs):
         raise ProviderTimeoutError("AI provider request timed out.")
 
-    monkeypatch.setattr("app.services.gateway_service.generate_gemini_response", raise_timeout)
+    monkeypatch.setattr("app.services.gateway_service.generate_groq_response", raise_timeout)
     t_resp = client.post("/v1/gateway", headers=AUTH_HEADERS, json=payload)
     assert t_resp.status_code == 504
     assert "ABCDE1234F" not in t_resp.text
@@ -331,7 +332,7 @@ def test_gateway_handles_provider_errors_safely(monkeypatch):
     def raise_auth(_msgs):
         raise ProviderAuthError("AI provider authentication failed.")
 
-    monkeypatch.setattr("app.services.gateway_service.generate_gemini_response", raise_auth)
+    monkeypatch.setattr("app.services.gateway_service.generate_groq_response", raise_auth)
     a_resp = client.post("/v1/gateway", headers=AUTH_HEADERS, json=payload)
     assert a_resp.status_code == 502
     assert "ABCDE1234F" not in a_resp.text
@@ -339,7 +340,7 @@ def test_gateway_handles_provider_errors_safely(monkeypatch):
     def raise_server(_msgs):
         raise ProviderServerError("AI provider is currently unavailable.")
 
-    monkeypatch.setattr("app.services.gateway_service.generate_gemini_response", raise_server)
+    monkeypatch.setattr("app.services.gateway_service.generate_groq_response", raise_server)
     s_resp = client.post("/v1/gateway", headers=AUTH_HEADERS, json=payload)
     assert s_resp.status_code == 502
     assert "ABCDE1234F" not in s_resp.text
@@ -347,7 +348,7 @@ def test_gateway_handles_provider_errors_safely(monkeypatch):
     def raise_config(_msgs):
         raise ProviderConfigError("AI provider API key is not configured.")
 
-    monkeypatch.setattr("app.services.gateway_service.generate_gemini_response", raise_config)
+    monkeypatch.setattr("app.services.gateway_service.generate_groq_response", raise_config)
     c_resp = client.post("/v1/gateway", headers=AUTH_HEADERS, json=payload)
     assert c_resp.status_code == 503
     assert "ABCDE1234F" not in c_resp.text

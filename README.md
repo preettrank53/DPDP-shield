@@ -87,12 +87,23 @@ DPDP Shield combines **rule-based Indian PII detectors** (regex + context rules)
 
 ## AI Privacy Gateway (`POST /v1/gateway`)
 
-`POST /v1/gateway` accepts a multi-turn AI conversation (`messages` with `system`, `user`, or `assistant` roles and plain string `content`) plus a `domain` profile (`fintech`, `healthcare`, or `general_support`), scans and masks **every** message in the history, runs safety validation, forwards **only** the masked conversation to **Google Gemini** (`google-genai`), and returns the AI response.
+`POST /v1/gateway` accepts a multi-turn AI conversation (`messages` with `system`, `user`, or `assistant` roles and plain string `content`) plus a `domain` profile (`fintech`, `healthcare`, or `general_support`), scans and masks **every** message in the history, runs safety validation, forwards **only** the masked conversation to **Groq** (`GROQ_API_KEY` / `GROQ_MODEL`), records a metadata-only SQLite audit event, and returns the AI response.
 
 - **Authentication:** Requires an `X-API-Key` header matching the `DPDP_API_KEY` environment variable (validated with constant-time comparison). Set `DPDP_API_KEY` in your environment or `.env` (see `.env.example`).
-- **Gemini Configuration:** Set `GEMINI_API_KEY` and `GEMINI_MODEL` (defaults to `gemini-2.5-flash`) in your environment or `.env`. Never commit `.env` or expose API keys in frontend JavaScript.
+- **Groq Configuration:** Set `GROQ_API_KEY` and `GROQ_MODEL` (defaults to `llama-3.1-8b-instant`) in your environment or `.env`. Never commit `.env` or expose API keys in frontend JavaScript.
 - **Rate Limiting & Size Limits:** Defaults to 30 requests per 60 seconds (`DPDP_RATE_LIMIT_MAX` / `DPDP_RATE_LIMIT_WINDOW`) and a 64 KB (`65,536` byte) request body limit.
 - **Public Demo Pages:** `/`, `/evidence`, `/evaluation`, `/health`, `/docs`, and `POST /v1/scan` remain open for local demonstration without an API key.
+
+## SQLite Audit Logging
+
+Every `POST /v1/gateway` request records a metadata-only row in a local SQLite database (`data/dpdp_audit.db`, configurable via `DPDP_AUDIT_DB_PATH`, stored outside `app/static/`).
+
+- **Audit fields (`audit_events`):** `id`, `request_id`, `domain`, `provider`, `detection_count`, `request_status` (`success` or `failed`), `error_category` (nullable), `created_at` (UTC ISO timestamp).
+- **Privacy guarantee:** Original messages, masked messages, AI responses, detected PII values, API keys, and raw exception strings are **never** stored in the database.
+- **Inspecting local audit records:**
+  ```powershell
+  python -c "from app.services.audit_service import list_audit_events; print(list_audit_events())"
+  ```
 
 **Example Request (`X-API-Key: <your-DPDP_API_KEY>`):**
 ```json
