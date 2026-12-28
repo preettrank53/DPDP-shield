@@ -85,6 +85,40 @@ DPDP Shield combines **rule-based Indian PII detectors** (regex + context rules)
 - **Measured results on `evaluation_v1` (2026-12-28):** `TP = 167`, `FP = 0`, `FN = 0`, `Precision = 1.0`, `Recall = 1.0`, `F1 = 1.0` across `PAN`, `AADHAAR`, `POSSIBLE_AADHAAR`, `PHONE`, `UPI`, and `BANK_ACCOUNT`.
 - **Limitations:** These scores apply only to this 150-message synthetic benchmark and do **not** prove 100% real-world accuracy. Uncommon formats, typos, unsupported UPI handles, personal names, and addresses are not covered.
 
+## AI Privacy Gateway (`POST /v1/gateway`)
+
+`POST /v1/gateway` accepts a multi-turn AI conversation (`messages` with `system`, `user`, or `assistant` roles and plain string `content`) plus a `domain` profile (`fintech`, `healthcare`, or `general_support`), scans and masks **every** message in the history, runs safety validation, and returns the cleaned conversation ready for an AI provider.
+
+**Example Request:**
+```json
+{
+  "domain": "fintech",
+  "messages": [
+    {
+      "role": "user",
+      "content": "My name is Rahul and my PAN is ABCDE1234F"
+    }
+  ]
+}
+```
+
+**Example Response:**
+```json
+{
+  "status": "masked_and_ready",
+  "domain": "fintech",
+  "masked_messages": [
+    {
+      "role": "user",
+      "content": "My name is [PERSON_1] and my PAN is [PAN_1]"
+    }
+  ],
+  "total_detections": 2,
+  "provider_status": "not_connected"
+}
+```
+*Current limitation: `provider_status` is `"not_connected"`—no external AI provider is connected yet.*
+
 ## Automated Tests
 
 Run all tests with:

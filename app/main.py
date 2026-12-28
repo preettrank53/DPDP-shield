@@ -4,6 +4,7 @@ from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
+from app.api.routes.gateway import router as gateway_router
 from app.api.routes.scan import router as scan_router
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
@@ -16,6 +17,7 @@ app = FastAPI(
 
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 app.include_router(scan_router)
+app.include_router(gateway_router)
 
 
 @app.get("/", include_in_schema=False)
