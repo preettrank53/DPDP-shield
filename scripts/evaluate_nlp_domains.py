@@ -9,11 +9,25 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
+from app.detectors.nlp_context_rules import find_context_nlp_entities
 from app.detectors.nlp_detector import find_nlp_entities
 from scripts.evaluate_detection import compute_metrics, score_predictions
 
 NLP_DATASET_PATH = ROOT_DIR / "tests" / "datasets" / "nlp_domain_eval_v1.jsonl"
 NLP_REPORT_PATH = ROOT_DIR / "app" / "static" / "nlp-evaluation-results.json"
+
+
+def _combined_nlp(text: str) -> list[dict[str, int | str]]:
+    ctx = find_context_nlp_entities(text)
+    spacy_only = [
+        m
+        for m in find_nlp_entities(text)
+        if not any(
+            int(m["start"]) < int(c["end"]) and int(c["start"]) < int(m["end"])
+            for c in ctx
+        )
+    ]
+    return sorted(ctx + spacy_only, key=lambda item: (int(item["start"]), int(item["end"])))
 
 
 def evaluate_nlp(dataset_path: Path = NLP_DATASET_PATH) -> dict[str, Any]:
@@ -30,7 +44,7 @@ def evaluate_nlp(dataset_path: Path = NLP_DATASET_PATH) -> dict[str, Any]:
     for line in lines:
         item = json.loads(line)
         expected = item["expected_nlp"]
-        actual = find_nlp_entities(item["text"])
+        actual = _combined_nlp(item["text"])
         per_type, tp, fp, fn = score_predictions(expected, actual)
         total_tp += tp
         total_fp += fp

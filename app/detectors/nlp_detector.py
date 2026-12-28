@@ -85,6 +85,10 @@ def _is_valid_nlp_span(text: str, start: int, end: int) -> bool:
     if len(span) < 2:
         return False
 
+    # en_core_web_sm is English-only and mislabels Devanagari verbs as PERSON
+    if any("\u0900" <= ch <= "\u097f" for ch in span):
+        return False
+
     # Ignore form field labels like "Customer Phone:" or "Email:"
     after = text[end:].lstrip(" \t")
     if after.startswith(":"):

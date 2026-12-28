@@ -117,8 +117,8 @@ def test_five_plus_line_multiline_with_crlf_and_api_explanations():
     response = client.post("/v1/scan", json={"text": text})
     assert response.status_code == 200
     data = response.json()
-    assert data["detected_types"] == ["PAN", "PHONE", "UPI", "BANK_ACCOUNT", "PERSON"]
-    assert data["detection_count"] == 5
+    assert data["detected_types"] == ["PAN", "PHONE", "UPI", "BANK_ACCOUNT", "PERSON", "LOCATION"]
+    assert data["detection_count"] == 6
     assert all(
         d["confidence"] in {"context_supported", "nlp_model"} for d in data["detections"]
     )

@@ -6,6 +6,7 @@ from app.detectors.aadhaar_detector import find_aadhaar_candidates_with_reasons
 from app.detectors.bank_account_detector import find_bank_account_candidates_with_reasons
 from app.detectors.context_helper import has_nearby_label
 from app.detectors.domain_detector import find_domain_specific_candidates, find_email_candidates
+from app.detectors.nlp_context_rules import find_context_nlp_entities
 from app.detectors.nlp_detector import find_nlp_entities
 from app.detectors.pan_detector import find_pan_candidates
 from app.detectors.phone_detector import find_phone_candidates
@@ -117,11 +118,18 @@ def detect_entities(
 
     nlp_matches: list[dict[str, int | str]] = []
     if include_nlp:
-        nlp_matches = [
+        taken = structured_matches + email_matches + domain_matches
+        context_nlp_matches = [
+            m
+            for m in find_context_nlp_entities(text, profile.common_entities)
+            if not _has_overlap(m, taken)
+        ]
+        spacy_nlp_matches = [
             m
             for m in find_nlp_entities(text, profile.common_entities)
-            if not _has_overlap(m, structured_matches + email_matches + domain_matches)
+            if not _has_overlap(m, taken + context_nlp_matches)
         ]
+        nlp_matches = context_nlp_matches + spacy_nlp_matches
 
     all_detections = structured_matches + email_matches + domain_matches + nlp_matches
     all_detections.sort(key=lambda item: (int(item["start"]), int(item["end"])))
