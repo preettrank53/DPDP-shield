@@ -23,25 +23,30 @@ def test_evidence_page_loads_with_sources_and_disclaimer():
     assert "Why DPDP Shield?" in response.text
     assert "Section 8" in response.text
     assert "Rule 6" in response.text
-    assert "May 2027" in response.text
-    assert "not a legal compliance certification" in response.text
+    assert "13 May 2027" in response.text
+    assert "28 December 2026" in response.text
+    assert "Groq AI Provider" in response.text
+    assert "SQLite" in response.text
+    assert "not legal advice" in response.text
 
 
-def test_static_css_js_and_evidence_images_available():
+def test_static_css_js_and_evidence_pdfs_available():
     assert client.get("/static/style.css").status_code == 200
     assert client.get("/static/app.js").status_code == 200
     assert client.get("/static/evaluation.js").status_code == 200
     assert client.get("/static/evaluation-results.json").status_code == 200
-    assert client.get("/static/evidence/dpdp-act-section-8.png").status_code == 200
-    assert client.get("/static/evidence/dpdp-rules-rule-6.png").status_code == 200
-    assert client.get("/static/evidence/commencement-notification.png").status_code == 200
+    assert client.get("/static/evidence/dpdp-act-2023.pdf").status_code == 200
+    assert client.get("/static/evidence/dpdp-rules-2025.pdf").status_code == 200
+    assert client.get("/static/evidence/commencement-notification-gsr-843e.pdf").status_code == 200
 
 
-def test_evaluation_page_loads_with_table_and_limitations():
+def test_evaluation_page_loads_with_overall_metrics_and_limitations():
     response = client.get("/evaluation")
     assert response.status_code == 200
     assert "Detection Evaluation" in response.text
-    assert 'id="metricsBody"' in response.text
+    assert 'id="overallPrecision"' in response.text
+    assert 'id="overallRecall"' in response.text
+    assert 'id="overallF1"' in response.text
     assert "Methodology and limitations" in response.text
 
 
