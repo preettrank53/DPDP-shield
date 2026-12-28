@@ -60,15 +60,15 @@ DPDP Shield is an educational engineering project inspired by India's Digital Pe
 
 DPDP Shield combines **rule-based Indian PII detectors** (regex + context rules) with **local NLP entity recognition** via **Microsoft Presidio** (`presidio-analyzer`) and **spaCy** (`en_core_web_sm`). All detection runs 100% locally—customer messages are never sent to an external AI or NLP API.
 
-- **Why combine regex and NLP?** Regex and context rules reliably catch structured identifiers (`PAN`, `AADHAAR`, `PHONE`, `UPI`, `BANK_ACCOUNT`, `EMAIL`, and labelled IDs), while an NLP Named Entity Recognition (NER) model identifies `PERSON` names and `LOCATION` names inside natural sentences without fixed patterns.
-- **Local NLP model & resources:** Uses `spacy/en_core_web_sm` (~12.8 MB, MIT licence) inside Presidio's `SpacyRecognizer` because the local machine has 7.84 GB RAM (making 8B models like `COMI-LINGUA-NER` impractical as a local default).
+- **Why combine regex and NLP?** Regex and context rules reliably catch structured identifiers (`PAN`, `AADHAAR`, `PHONE`, `UPI`, `BANK_ACCOUNT`, `EMAIL`, and labelled IDs) as well as common English/Hinglish name and location cues (`my name is ...`, `mera naam ... hai`, `live in ...`, `... mein rehta`, `mera address ...`, `Patient <Name>`), while the local spaCy NER model (`en_core_web_sm`) identifies unlabelled `PERSON` and `LOCATION` entities in English sentences.
+- **Local NLP model & resources:** Uses `spacy/en_core_web_sm` (~12.8 MB, MIT licence) inside Presidio's `SpacyRecognizer` because the local machine has 7.84 GB RAM (making 8B models like `COMI-LINGUA-NER` impractical as a local default). Devanagari spans are skipped in `en_core_web_sm` to avoid false positives on Hindi verbs.
 - **Three Domain Profiles (`app/config/domain_profiles.py`):**
   - `fintech` (default) — Common (`PERSON`, `LOCATION`, `EMAIL`) + Indian PII + `IFSC`
   - `healthcare` — Common + Indian PII + `PATIENT_ID`, `MEDICAL_RECORD_NUMBER`, `HEALTH_INSURANCE_ID`
   - `general_support` — Common + Indian PII + `CUSTOMER_ID`, `ORDER_ID`
 - **Measured NLP Benchmark (`tests/datasets/nlp_domain_eval_v1.jsonl`, 24 messages):**
-  - Run `python scripts/evaluate_nlp_domains.py` → **Overall:** `TP=24`, `FP=5`, `FN=13`, `Precision=0.8276`, `Recall=0.6486`, `F1=0.7273` (`598.34 ms`).
-  - **Honest limitations:** `en_core_web_sm` is an English model, so recall drops on Roman Hinglish, Devanagari Hindi, and unlabelled key-value pairs. Clinical conditions, medications, and full street addresses are not yet supported.
+  - Run `python scripts/evaluate_nlp_domains.py` → **Overall:** `TP=27`, `FP=2`, `FN=10`, `Precision=0.931`, `Recall=0.7297`, `F1=0.8182` (`476.96 ms`).
+  - **Honest limitations:** `en_core_web_sm` is an English model, so unlabelled Hinglish names/cities, Devanagari Hindi names/cities, clinical conditions, medications, and full street addresses remain unsupported or limited.
 
 ## Evaluation and Detection Performance
 
