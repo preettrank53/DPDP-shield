@@ -17,7 +17,7 @@ def get_audit_db_path(db_path: Path | str | None = None) -> Path:
 def get_connection(db_path: Path | str | None = None) -> sqlite3.Connection:
     resolved = get_audit_db_path(db_path)
     resolved.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(str(resolved))
+    conn = sqlite3.connect(str(resolved), timeout=5.0)
     conn.row_factory = sqlite3.Row
     return conn
 

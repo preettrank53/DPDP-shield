@@ -189,6 +189,21 @@ Both audit endpoints require the `X-API-Key` header (validated against `DPDP_API
 }
 ```
 
+## Security Controls & Deployment Prerequisites
+
+- **Security controls:**
+  - `POST /v1/gateway`, `GET /v1/audit`, and `DELETE /v1/audit/{request_id}` require `X-API-Key` (constant-time `secrets.compare_digest` check against `DPDP_API_KEY`; fails closed with `503` if unset).
+  - Sliding-window rate limiting and a 64 KB (`65,536` byte) request body limit on the gateway; rate limiting also protects `/v1/audit` endpoints.
+  - Strict Pydantic schema validation (`extra="forbid"`, plain string `content` only, bounded message count/length).
+  - Fail-closed masking safety validation on both request messages and Groq responses.
+  - Parameterized SQLite queries (`sqlite3` with a 5-second busy timeout) and metadata-only audit storage outside `app/static/`.
+- **Deployment prerequisites:**
+  - Python 3.11+ and dependencies from `requirements.txt`.
+  - Set `DPDP_API_KEY`, `GROQ_API_KEY`, and `GROQ_MODEL` as server-side environment variables—never expose them in browser JavaScript.
+  - Mount **persistent storage** for `DPDP_AUDIT_DB_PATH` (e.g., a persistent disk on your hosting platform); ephemeral container filesystems lose SQLite audit data on restart or redeploy.
+  - If running behind a reverse proxy, configure Uvicorn `--proxy-headers` with trusted proxy IPs so rate limiting uses the real client IP rather than the proxy IP.
+- **Compliance & accuracy disclaimer:** DPDP Shield reduces PII exposure through rule-based, context-aware, and lightweight NLP detection, but detection is **not** guaranteed to be complete. Passing automated tests does not make an application production-secure or constitute legal/DPDP Act compliance certification.
+
 ## Automated Tests
 
 Run all tests with:

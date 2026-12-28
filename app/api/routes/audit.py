@@ -2,12 +2,16 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 
 from app.schemas.audit import AuditDeleteResponse, AuditHistoryResponse
 from app.security.auth import verify_api_key
+from app.security.rate_limiter import enforce_gateway_rate_limit
 from app.services.audit_service import AuditLogError, delete_audit_event, list_audit_events
 
 router = APIRouter(
     prefix="/v1",
     tags=["audit"],
-    dependencies=[Depends(verify_api_key)],
+    dependencies=[
+        Depends(verify_api_key),
+        Depends(enforce_gateway_rate_limit),
+    ],
 )
 
 

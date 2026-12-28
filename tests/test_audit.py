@@ -7,6 +7,7 @@ import pytest
 
 from app.main import app
 from app.providers.groq_provider import ProviderTimeoutError
+from app.security.rate_limiter import gateway_rate_limiter
 from app.services.audit_service import AuditLogError, list_audit_events, record_audit_event
 
 client = TestClient(app)
@@ -17,6 +18,9 @@ def isolated_audit_db(monkeypatch, tmp_path):
     db_file = tmp_path / "test_audit.db"
     monkeypatch.setenv("DPDP_AUDIT_DB_PATH", str(db_file))
     monkeypatch.setenv("DPDP_API_KEY", "test-gateway-key")
+    gateway_rate_limiter.max_requests = 30
+    gateway_rate_limiter.window_seconds = 60
+    gateway_rate_limiter.reset()
     return db_file
 
 
