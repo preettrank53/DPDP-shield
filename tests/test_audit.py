@@ -134,3 +134,108 @@ def test_database_error_does_not_expose_raw_sqlite_details(monkeypatch):
     assert resp.json() == {"detail": "Unable to record audit event safely."}
     assert "ABCDE1234F" not in resp.text
     assert "sqlite" not in resp.text.lower()
+
+
+def test_audit_endpoints_require_valid_api_key():
+    resp_missing_get = client.get("/v1/audit")
+    assert resp_missing_get.status_code == 401
+
+    resp_bad_get = client.get("/v1/audit", headers={"X-API-Key": "wrong-key"})
+    assert resp_bad_get.status_code == 401
+
+    resp_missing_del = client.delete("/v1/audit/req_123")
+    assert resp_missing_del.status_code == 401
+
+    resp_bad_del = client.delete("/v1/audit/req_123", headers={"X-API-Key": "wrong-key"})
+    assert resp_bad_del.status_code == 401
+
+
+def test_get_audit_history_empty():
+    resp = client.get("/v1/audit", headers={"X-API-Key": "test-gateway-key"})
+    assert resp.status_code == 200
+    assert resp.json() == {"items": [], "count": 0, "limit": 20, "offset": 0}
+
+
+def test_get_audit_history_newest_first_and_pagination(monkeypatch):
+    monkeypatch.setattr(
+        "app.services.gateway_service.generate_groq_response",
+        lambda _msgs: "Safe guidance.",
+    )
+
+    for idx in range(3):
+        resp = client.post(
+            "/v1/gateway",
+            headers={"X-API-Key": "test-gateway-key"},
+            json={
+                "domain": "fintech",
+                "messages": [{"role": "user", "content": f"Message {idx} PAN ABCDE1234F"}],
+            },
+        )
+        assert resp.status_code == 200
+
+    page1 = client.get(
+        "/v1/audit?limit=2&offset=0",
+        headers={"X-API-Key": "test-gateway-key"},
+    )
+    assert page1.status_code == 200
+    data1 = page1.json()
+    assert data1["count"] == 2
+    assert data1["limit"] == 2
+    assert data1["offset"] == 0
+    assert data1["items"][0]["id"] > data1["items"][1]["id"]
+
+    page2 = client.get(
+        "/v1/audit?limit=2&offset=2",
+        headers={"X-API-Key": "test-gateway-key"},
+    )
+    assert page2.status_code == 200
+    data2 = page2.json()
+    assert data2["count"] == 1
+    assert data2["items"][0]["id"] < data1["items"][1]["id"]
+
+    serialized = json.dumps(data1) + json.dumps(data2)
+    assert "ABCDE1234F" not in serialized
+    assert "[PAN_1]" not in serialized
+    assert "Safe guidance." not in serialized
+
+
+def test_get_audit_history_max_page_size():
+    ok_resp = client.get("/v1/audit?limit=100", headers={"X-API-Key": "test-gateway-key"})
+    assert ok_resp.status_code == 200
+
+    too_large = client.get("/v1/audit?limit=101", headers={"X-API-Key": "test-gateway-key"})
+    assert too_large.status_code == 422
+
+    too_small = client.get("/v1/audit?limit=0", headers={"X-API-Key": "test-gateway-key"})
+    assert too_small.status_code == 422
+
+
+def test_delete_audit_record_and_not_found():
+    req_id = record_audit_event(
+        domain="healthcare",
+        provider="groq",
+        detection_count=1,
+        request_status="success",
+    )
+
+    del_resp = client.delete(
+        f"/v1/audit/{req_id}",
+        headers={"X-API-Key": "test-gateway-key"},
+    )
+    assert del_resp.status_code == 200
+    assert del_resp.json() == {
+        "status": "deleted",
+        "request_id": req_id,
+        "message": "Local audit metadata record deleted.",
+    }
+
+    history = client.get("/v1/audit", headers={"X-API-Key": "test-gateway-key"})
+    assert history.status_code == 200
+    assert history.json()["items"] == []
+
+    missing_resp = client.delete(
+        "/v1/audit/req_does_not_exist",
+        headers={"X-API-Key": "test-gateway-key"},
+    )
+    assert missing_resp.status_code == 404
+    assert missing_resp.json() == {"detail": "Audit record not found."}

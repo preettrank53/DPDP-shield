@@ -58,6 +58,7 @@ def record_audit_event(
 
 def list_audit_events(
     limit: int = 50,
+    offset: int = 0,
     db_path: Path | str | None = None,
 ) -> list[dict[str, Any]]:
     try:
@@ -69,10 +70,30 @@ def list_audit_events(
                        request_status, error_category, created_at
                 FROM audit_events
                 ORDER BY id DESC
-                LIMIT ?
+                LIMIT ? OFFSET ?
                 """,
-                (limit,),
+                (limit, offset),
             ).fetchall()
             return [dict(row) for row in rows]
     except sqlite3.Error as exc:
         raise AuditLogError("Unable to read audit events.") from exc
+
+
+def delete_audit_event(
+    request_id: str,
+    db_path: Path | str | None = None,
+) -> bool:
+    try:
+        init_audit_db(db_path)
+        with get_connection(db_path) as conn:
+            cursor = conn.execute(
+                """
+                DELETE FROM audit_events
+                WHERE request_id = ?
+                """,
+                (request_id,),
+            )
+            conn.commit()
+            return cursor.rowcount > 0
+    except sqlite3.Error as exc:
+        raise AuditLogError("Unable to delete audit event.") from exc

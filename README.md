@@ -105,6 +105,56 @@ Every `POST /v1/gateway` request records a metadata-only row in a local SQLite d
   python -c "from app.services.audit_service import list_audit_events; print(list_audit_events())"
   ```
 
+### Audit History and Deletion Endpoints
+
+Both audit endpoints require the `X-API-Key` header (validated against `DPDP_API_KEY`). Requests without a valid key receive HTTP `401`.
+
+- **`GET /v1/audit`** — Returns recent metadata-only audit records sorted newest first. Supports `limit` (default `20`, max `100`) and `offset` (default `0`).
+
+  Example request:
+  ```bash
+  curl -H "X-API-Key: <your-DPDP_API_KEY>" "http://127.0.0.1:8000/v1/audit?limit=10&offset=0"
+  ```
+
+  Example response:
+  ```json
+  {
+    "items": [
+      {
+        "id": 1,
+        "request_id": "req_f1d5f753e4ef",
+        "domain": "fintech",
+        "provider": "groq",
+        "detection_count": 1,
+        "request_status": "success",
+        "error_category": null,
+        "created_at": "2026-12-28T12:17:44.105707+00:00"
+      }
+    ],
+    "count": 1,
+    "limit": 10,
+    "offset": 0
+  }
+  ```
+
+- **`DELETE /v1/audit/{request_id}`** — Deletes the matching local audit metadata record using parameterized SQL. Returns HTTP `404` if no matching `request_id` exists.
+
+  Example request:
+  ```bash
+  curl -X DELETE -H "X-API-Key: <your-DPDP_API_KEY>" "http://127.0.0.1:8000/v1/audit/req_f1d5f753e4ef"
+  ```
+
+  Example response:
+  ```json
+  {
+    "status": "deleted",
+    "request_id": "req_f1d5f753e4ef",
+    "message": "Local audit metadata record deleted."
+  }
+  ```
+
+- **Important deletion limitation:** Deleting a record via `DELETE /v1/audit/{request_id}` only removes the local metadata row from DPDP Shield's SQLite database. It does **not** delete any masked prompts, responses, or logs retained by Groq or any other external AI provider.
+
 **Example Request (`X-API-Key: <your-DPDP_API_KEY>`):**
 ```json
 {
