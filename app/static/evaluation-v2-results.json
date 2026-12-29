@@ -5,14 +5,14 @@
   "matching_policy": "Exact (entity_type, start, end) span match; micro-averaged.",
   "total_examples": 1000,
   "total_expected_detections": 1358,
-  "total_actual_detections": 1318,
+  "total_actual_detections": 1358,
   "overall": {
-    "tp": 1317,
-    "fp": 1,
-    "fn": 41,
-    "precision": 0.9992,
-    "recall": 0.9698,
-    "f1": 0.9843
+    "tp": 1358,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
   },
   "per_type": {
     "PAN": {
@@ -47,23 +47,23 @@
     },
     "PHONE": {
       "support": 383,
-      "predicted": 384,
+      "predicted": 383,
       "tp": 383,
-      "fp": 1,
+      "fp": 0,
       "fn": 0,
-      "precision": 0.9974,
+      "precision": 1.0,
       "recall": 1.0,
-      "f1": 0.9987
+      "f1": 1.0
     },
     "UPI": {
       "support": 233,
-      "predicted": 192,
-      "tp": 192,
+      "predicted": 233,
+      "tp": 233,
       "fp": 0,
-      "fn": 41,
+      "fn": 0,
       "precision": 1.0,
-      "recall": 0.824,
-      "f1": 0.9035
+      "recall": 1.0,
+      "f1": 1.0
     },
     "BANK_ACCOUNT": {
       "support": 142,
@@ -102,107 +102,28 @@
     "difficult_formatting": {
       "total_examples": 250,
       "support": 458,
-      "predicted": 417,
-      "tp": 417,
+      "predicted": 458,
+      "tp": 458,
       "fp": 0,
-      "fn": 41,
+      "fn": 0,
       "precision": 1.0,
-      "recall": 0.9105,
-      "f1": 0.9531
+      "recall": 1.0,
+      "f1": 1.0
     },
     "negative": {
       "total_examples": 250,
       "support": 0,
-      "predicted": 1,
+      "predicted": 0,
       "tp": 0,
-      "fp": 1,
+      "fp": 0,
       "fn": 0,
       "precision": 0.0,
       "recall": 0.0,
       "f1": 0.0
     }
   },
-  "false_positive_examples": [
-    {
-      "id": "v2_neg_001",
-      "group": "negative",
-      "entity_type": "PHONE",
-      "predicted_text": "918853857511",
-      "text": "Bank Name: HDFC Bank\nReference Number: 918853857511\nPlease check transaction status."
-    }
-  ],
-  "false_negative_examples": [
-    {
-      "id": "v2_diff_004",
-      "group": "difficult_formatting",
-      "entity_type": "UPI",
-      "expected_text": "suresh.m59@airtel",
-      "text": "Please send cashback to my UPI ID suresh.m59@airtel today."
-    },
-    {
-      "id": "v2_diff_010",
-      "group": "difficult_formatting",
-      "entity_type": "UPI",
-      "expected_text": "rahul.k65@airtel",
-      "text": "Please send cashback to my UPI ID rahul.k65@airtel today."
-    },
-    {
-      "id": "v2_diff_016",
-      "group": "difficult_formatting",
-      "entity_type": "UPI",
-      "expected_text": "suresh.m51@kotak",
-      "text": "Please send cashback to my UPI ID suresh.m51@kotak today."
-    },
-    {
-      "id": "v2_diff_022",
-      "group": "difficult_formatting",
-      "entity_type": "UPI",
-      "expected_text": "rahul.k38@kotak",
-      "text": "Please send cashback to my UPI ID rahul.k38@kotak today."
-    },
-    {
-      "id": "v2_diff_028",
-      "group": "difficult_formatting",
-      "entity_type": "UPI",
-      "expected_text": "priya9249@airtel",
-      "text": "Please send cashback to my UPI ID priya9249@airtel today."
-    },
-    {
-      "id": "v2_diff_034",
-      "group": "difficult_formatting",
-      "entity_type": "UPI",
-      "expected_text": "anita.d57@kotak",
-      "text": "Please send cashback to my UPI ID anita.d57@kotak today."
-    },
-    {
-      "id": "v2_diff_040",
-      "group": "difficult_formatting",
-      "entity_type": "UPI",
-      "expected_text": "kiran8850@federal",
-      "text": "Please send cashback to my UPI ID kiran8850@federal today."
-    },
-    {
-      "id": "v2_diff_046",
-      "group": "difficult_formatting",
-      "entity_type": "UPI",
-      "expected_text": "neha_s68@federal",
-      "text": "Please send cashback to my UPI ID neha_s68@federal today."
-    },
-    {
-      "id": "v2_diff_052",
-      "group": "difficult_formatting",
-      "entity_type": "UPI",
-      "expected_text": "rahul.k41@federal",
-      "text": "Please send cashback to my UPI ID rahul.k41@federal today."
-    },
-    {
-      "id": "v2_diff_058",
-      "group": "difficult_formatting",
-      "entity_type": "UPI",
-      "expected_text": "anita.d56@kotak",
-      "text": "Please send cashback to my UPI ID anita.d56@kotak today."
-    }
-  ],
+  "false_positive_examples": [],
+  "false_negative_examples": [],
   "v1_baseline": {
     "dataset_name": "evaluation_v1",
     "total_examples": 150,

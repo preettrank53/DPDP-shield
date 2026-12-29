@@ -68,3 +68,41 @@ def test_ignore_unsupported_upi_handle():
 def test_ignore_upi_embedded_in_longer_invalid_identifier():
     text = "Invalid foo@bar@ybl and preet@okaxis.com"
     assert find_upi_candidates(text) == []
+
+
+def test_find_upi_kotak_with_upi_context():
+    text = "Please send cashback to my UPI ID suresh.m51@kotak today."
+    matches = find_upi_candidates(text)
+    assert len(matches) == 1
+    assert text[matches[0]["start"]:matches[0]["end"]] == "suresh.m51@kotak"
+
+
+def test_find_upi_federal_with_upi_address_context():
+    text = "My UPI address is kiran8850@federal"
+    matches = find_upi_candidates(text)
+    assert len(matches) == 1
+    assert text[matches[0]["start"]:matches[0]["end"]] == "kiran8850@federal"
+
+
+def test_find_upi_airtel_with_send_to_upi_context():
+    text = "Send to UPI: Rahul.K-01@Airtel!"
+    matches = find_upi_candidates(text)
+    assert len(matches) == 1
+    assert text[matches[0]["start"]:matches[0]["end"]] == "Rahul.K-01@Airtel"
+
+
+def test_find_hinglish_upi_with_contextual_handle():
+    text = "bhai mera upi id amit.v22@kotak hai check krdo"
+    matches = find_upi_candidates(text)
+    assert len(matches) == 1
+    assert text[matches[0]["start"]:matches[0]["end"]] == "amit.v22@kotak"
+
+
+def test_ignore_social_media_handle_and_broken_at_symbols():
+    text = "Follow @rahul on social media or write @ support"
+    assert find_upi_candidates(text) == []
+
+
+def test_ignore_email_even_in_support_message_with_upi_word():
+    text = "For UPI issues email support@company.com or rahul@gmail.com"
+    assert find_upi_candidates(text) == []

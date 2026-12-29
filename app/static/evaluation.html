@@ -9,7 +9,7 @@
 <body>
     <div class="page-container">
         <h1>Detection Evaluation</h1>
-        <p class="subtitle">Results from a 1,000-message synthetic benchmark.</p>
+        <p class="subtitle">Results from a 1,000-message synthetic development and regression benchmark.</p>
 
         <nav>
             <a href="/">Scanner</a>
@@ -20,7 +20,7 @@
 
         <div id="evalError" class="error-box hidden"></div>
 
-        <h2>Overall results</h2>
+        <h2>Overall results (V2 regression benchmark)</h2>
         <div class="metrics-grid">
             <div class="metric-box">
                 <div class="metric-label">Precision</div>
@@ -45,10 +45,10 @@
             <li><strong>False negatives:</strong> <span id="totalFn">-</span></li>
         </ul>
 
-        <h2>What the benchmark exposed</h2>
+        <h2>What the benchmark exposed and fixed</h2>
         <ul>
-            <li><strong>UPI:</strong> 41 missed detections; recall 82.4%.</li>
-            <li><strong>Phone:</strong> 1 false positive caused by a 12-digit bank reference number.</li>
+            <li><strong>Initial V2 baseline:</strong> Exposed 41 missed UPI IDs (82.4% recall on handles like @kotak, @federal, @airtel) and 1 phone false positive on a 12-digit bank reference number.</li>
+            <li><strong>After targeted fixes:</strong> Contextual UPI fallback and negative phone-label suppression resolved those V2 failures. V2 is now a development/regression benchmark, not an independent holdout.</li>
         </ul>
 
         <h2>Methodology</h2>
@@ -59,8 +59,8 @@
 
         <h2>Limitation</h2>
         <p class="notice">
-            Uncommon formats, unsupported UPI handles and ambiguous numbers may still be missed or incorrectly
-            classified. PERSON and LOCATION NER were not evaluated in this benchmark.
+            Uncommon formats, unlabelled unsupported UPI handles and ambiguous numbers may still be missed or
+            incorrectly classified. PERSON and LOCATION NER were not evaluated in this benchmark.
         </p>
     </div>
 

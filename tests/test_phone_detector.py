@@ -71,3 +71,38 @@ def test_ignore_phone_embedded_in_longer_digits():
 def test_find_no_phone_in_ordinary_text():
     text = "Please check my account status"
     assert find_phone_candidates(text) == []
+
+
+def test_ignore_v2_bank_reference_number_false_positive():
+    text = (
+        "Bank Name: HDFC Bank\n"
+        "Reference Number: 918853857511\n"
+        "Please check transaction status."
+    )
+    assert find_phone_candidates(text) == []
+
+
+def test_ignore_reference_transaction_utr_order_and_invoice_numbers():
+    cases = [
+        "Reference Number: 919876543210",
+        "Transaction ID: 918765432109",
+        "UTR: 917654321098",
+        "Order ID: 9876543210",
+        "Invoice Number: 916543210987",
+    ]
+    for text in cases:
+        assert find_phone_candidates(text) == [], f"Unexpected phone match in: {text}"
+
+
+def test_keep_real_phone_near_transaction_reference_in_same_message():
+    text = "Order ID: 918853857511, Mobile: 9876543210"
+    matches = find_phone_candidates(text)
+    assert len(matches) == 1
+    assert text[matches[0]["start"]:matches[0]["end"]] == "9876543210"
+
+
+def test_keep_hinglish_phone_with_explicit_label():
+    text = "bhai mera registered mobile no 9876543210 hai"
+    matches = find_phone_candidates(text)
+    assert len(matches) == 1
+    assert text[matches[0]["start"]:matches[0]["end"]] == "9876543210"
