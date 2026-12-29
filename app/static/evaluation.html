@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Evaluation — DPDP Shield</title>
+    <title>Evaluation - DPDP Shield</title>
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
     <div class="page-container">
         <h1>Detection Evaluation</h1>
-        <p class="subtitle">Overall precision, recall, and F1 score on an independently labelled synthetic dataset</p>
+        <p class="subtitle">Evaluation V2 (1,000-message challenging synthetic benchmark) and V1 historical baseline</p>
 
         <nav>
             <a href="/">Scanner</a>
@@ -20,7 +20,7 @@
 
         <div id="evalError" class="error-box hidden"></div>
 
-        <h2>Overall benchmark results</h2>
+        <h2>Evaluation V2 - Overall Results (1,000 Synthetic Messages)</h2>
         <div class="metrics-grid">
             <div class="metric-box">
                 <div class="metric-label">Precision</div>
@@ -36,23 +36,52 @@
             </div>
         </div>
 
-        <h2>Dataset summary</h2>
-        <p><strong>Synthetic messages evaluated:</strong> <span id="totalExamples">-</span></p>
-        <p><strong>Labelled expected detections:</strong> <span id="totalExpected">-</span></p>
-        <p><strong>True positives:</strong> <span id="totalTp">-</span></p>
-        <p><strong>False positives:</strong> <span id="totalFp">-</span></p>
-        <p><strong>False negatives:</strong> <span id="totalFn">-</span></p>
+        <p>
+            <strong>Synthetic messages evaluated:</strong> <span id="totalExamples">-</span> |
+            <strong>Labelled detections:</strong> <span id="totalExpected">-</span> |
+            <strong>TP:</strong> <span id="totalTp">-</span> |
+            <strong>FP:</strong> <span id="totalFp">-</span> |
+            <strong>FN:</strong> <span id="totalFn">-</span>
+        </p>
+
+        <h2>Per-Entity Performance (Evaluation V2)</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Entity</th>
+                        <th>Support</th>
+                        <th>Predicted</th>
+                        <th>TP</th>
+                        <th>FP</th>
+                        <th>FN</th>
+                        <th>Precision</th>
+                        <th>Recall</th>
+                        <th>F1</th>
+                    </tr>
+                </thead>
+                <tbody id="v2EntityBody"></tbody>
+            </table>
+        </div>
+
+        <h2>Evaluation V1 - Historical Baseline</h2>
+        <p>
+            <strong>V1 (<span id="v1Examples">150</span> synthetic messages, <span id="v1Expected">167</span> expected detections):</strong>
+            Precision <span id="v1Precision">-</span>,
+            Recall <span id="v1Recall">-</span>,
+            F1 <span id="v1F1">-</span>.
+            V1 used smaller, simpler synthetic templates and is preserved for historical comparison only.
+        </p>
 
         <h2>Methodology and limitations</h2>
         <p>
-            Results are measured on 150 independently labelled synthetic messages covering PAN, Aadhaar,
-            possible Aadhaar, Indian mobile numbers, UPI IDs, and bank account numbers. They demonstrate
-            performance on this test dataset and should not be interpreted as real-world detection accuracy.
-            Separate lightweight name/location NER evaluation is not part of this 150-message dataset.
+            Results use exact <code>(entity_type, start, end)</code> span matching and micro-averaged precision,
+            recall, and F1 across four 250-message synthetic groups (normal, messy English/Hinglish, difficult
+            formatting, and negative examples). Separate name/location NER evaluation is not part of this dataset.
         </p>
         <p class="notice">
-            Detection may miss uncommon formats, unusual wording and personal information outside the tested patterns.
-            Passing this benchmark does not guarantee that all PII will be detected.
+            Detection may miss uncommon formats, unsupported UPI handles, unusual wording and personal information
+            outside tested patterns. Passing this benchmark does not guarantee real-world detection accuracy.
         </p>
     </div>
 
