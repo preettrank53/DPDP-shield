@@ -1,7 +1,7 @@
 {
   "dataset_name": "evaluation_v1",
   "dataset_version": "1.0",
-  "evaluation_date": "2026-12-28",
+  "evaluation_date": "2026-12-29",
   "total_examples": 150,
   "total_expected_detections": 167,
   "total_actual_detections": 168,

@@ -6,7 +6,7 @@ html, body {
     margin: 0;
     padding: 0;
     background-color: #ffffff;
-    color: #000000;
+    color: #111827;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 15px;
     line-height: 1.5;
@@ -14,7 +14,7 @@ html, body {
 }
 
 .page-container {
-    max-width: 920px;
+    max-width: 1080px;
     margin: 0 auto;
     padding: 20px 16px 40px 16px;
 }
@@ -23,6 +23,7 @@ h1, h2, h3 {
     margin-top: 22px;
     margin-bottom: 8px;
     line-height: 1.25;
+    color: #0f2942;
 }
 
 h1 {
@@ -43,10 +44,18 @@ a:hover {
     color: #002288;
 }
 
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid #0f5f6b;
+    outline-offset: 2px;
+}
+
 .subtitle {
     margin-top: 0;
     margin-bottom: 12px;
-    color: #333333;
+    color: #374151;
 }
 
 nav {
@@ -55,7 +64,7 @@ nav {
     gap: 8px 18px;
     margin: 12px 0 22px 0;
     padding-bottom: 10px;
-    border-bottom: 1px solid #888888;
+    border-bottom: 1px solid #cbd5e1;
 }
 
 nav a {
@@ -117,19 +126,20 @@ table {
 }
 
 th, td {
-    border: 1px solid #888888;
-    padding: 7px 10px;
+    border: 1px solid #cbd5e1;
+    padding: 8px 10px;
     text-align: left;
     vertical-align: top;
 }
 
 th {
-    background-color: #f2f2f2;
+    background-color: #f1f5f9;
+    color: #0f2942;
 }
 
 pre {
-    background-color: #f9f9f9;
-    border: 1px solid #888888;
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
     padding: 10px;
     white-space: pre-wrap;
     overflow-wrap: break-word;
@@ -148,30 +158,149 @@ pre {
 }
 
 .notice {
-    border: 1px solid #888888;
-    background-color: #f7f7f7;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #1e3a5f;
+    background-color: #f8fafc;
     padding: 10px 12px;
     margin: 14px 0;
 }
 
-.doc-section {
-    border: 1px solid #888888;
-    padding: 14px;
-    margin: 18px 0;
+.meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.meta-tag {
+    border: 1px solid #cbd5e1;
+    background-color: #f8fafc;
+    color: #1e3a5f;
+    padding: 3px 9px;
+    font-size: 13px;
+}
+
+.overview-card {
+    border: 1px solid #cbd5e1;
+    background-color: #f8fafc;
+    padding: 14px 16px;
+    margin: 10px 0 18px 0;
+}
+
+.overview-card h3 {
+    margin-top: 0;
+}
+
+.overview-meta {
+    font-size: 13px;
+    color: #475569;
+    margin-bottom: 8px;
+}
+
+.two-col-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 12px 0 18px 0;
+}
+
+.panel-box {
+    border: 1px solid #cbd5e1;
+    background-color: #ffffff;
+    padding: 12px 14px;
+}
+
+.panel-box h3 {
+    margin-top: 0;
+}
+
+.timeline-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 12px 0;
+}
+
+.timeline-item {
+    border: 1px solid #cbd5e1;
+    background-color: #f8fafc;
+    padding: 12px;
+}
+
+.timeline-date {
+    font-weight: bold;
+    color: #0f5f6b;
+    margin-bottom: 4px;
+}
+
+.reader-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 14px;
+    margin: 12px 0 20px 0;
+    align-items: start;
+}
+
+.doc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.doc-btn {
+    width: 100%;
+    text-align: left;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    background-color: #f8fafc;
+    color: #111827;
+}
+
+.doc-btn:hover {
+    background-color: #eef2f7;
+}
+
+.doc-btn.active {
+    border-color: #1e3a5f;
+    border-left: 4px solid #0f5f6b;
+    background-color: #eef5f8;
+    font-weight: bold;
+}
+
+.doc-btn-meta {
+    display: block;
+    font-size: 12px;
+    font-weight: normal;
+    color: #475569;
+    margin-top: 3px;
+}
+
+.reader-preview {
+    border: 1px solid #cbd5e1;
+    padding: 12px;
     background-color: #ffffff;
 }
 
-.doc-section h3 {
-    margin-top: 0;
+.reader-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.reader-header h3 {
+    margin: 0;
 }
 
 .pdf-viewer {
     width: 100%;
-    height: 620px;
-    border: 1px solid #666666;
-    background-color: #f5f5f5;
+    height: 540px;
+    border: 1px solid #94a3b8;
+    background-color: #f8fafc;
     display: block;
-    margin-top: 10px;
+    margin-top: 8px;
 }
 
 .metrics-grid {
@@ -182,46 +311,51 @@ pre {
 }
 
 .metric-box {
-    border: 1px solid #888888;
+    border: 1px solid #cbd5e1;
     padding: 14px;
-    background-color: #f9f9f9;
+    background-color: #f8fafc;
 }
 
 .metric-label {
     font-size: 13px;
-    color: #333333;
+    color: #374151;
     margin-bottom: 4px;
 }
 
 .metric-value {
     font-size: 26px;
     font-weight: bold;
-    color: #000000;
+    color: #0f2942;
 }
 
-.arch-flow {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
+.phases-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
     margin: 12px 0;
 }
 
-.arch-step {
-    border: 1px solid #666666;
-    background-color: #f9f9f9;
-    padding: 7px 10px;
-    font-size: 13px;
+.phase-box {
+    border: 1px solid #cbd5e1;
+    background-color: #f8fafc;
+    padding: 12px;
 }
 
-.arch-arrow {
-    font-weight: bold;
-    color: #333333;
+.phase-box h3 {
+    margin-top: 0;
+    font-size: 15px;
+    color: #1e3a5f;
+}
+
+.phase-box ol {
+    margin: 6px 0 0 18px;
+    padding: 0;
 }
 
 .audit-box {
-    border: 1px solid #666666;
-    background-color: #f7f7f7;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #0f5f6b;
+    background-color: #f8fafc;
     padding: 10px 12px;
     margin-top: 12px;
 }
@@ -230,18 +364,16 @@ pre {
     display: none;
 }
 
-@media (max-width: 680px) {
-    .metrics-grid {
+@media (max-width: 820px) {
+    .reader-layout {
         grid-template-columns: 1fr;
     }
 
-    .arch-flow {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .arch-arrow {
-        text-align: center;
+    .two-col-grid,
+    .timeline-grid,
+    .phases-grid,
+    .metrics-grid {
+        grid-template-columns: 1fr;
     }
 
     .pdf-viewer {

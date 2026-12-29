@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Why DPDP Shield? — Legal Evidence and Architecture</title>
+    <title>Why DPDP Shield? - Legal Evidence and Architecture</title>
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
     <div class="page-container">
         <h1>Why DPDP Shield?</h1>
-        <p class="subtitle">Problem motivation, official government sources, and engineering approach</p>
+        <p class="subtitle">The problem, the legal context, and the engineering approach</p>
 
         <nav>
             <a href="/">Scanner</a>
@@ -18,140 +18,222 @@
             <a href="/docs">API Docs</a>
         </nav>
 
+        <div class="meta-bar">
+            <span class="meta-tag">Educational prototype</span>
+            <span class="meta-tag">India DPDP framework</span>
+            <span class="meta-tag">Legal status checked: 29 December 2026</span>
+        </div>
+
         <div class="notice">
-            <strong>Disclaimer:</strong> DPDP Shield is an educational engineering project. It is not legal advice
-            or a DPDP Act compliance certification. The Act and Rules do not require this exact software design or
-            these five identifier types to be masked before every AI request.
+            <strong>Disclaimer:</strong> DPDP Shield is an educational engineering project. It is not legal advice,
+            a legal compliance certification or proof that an organisation complies with the DPDP Act. The project
+            demonstrates one possible technical approach to reducing unnecessary exposure of supported PII.
         </div>
 
-        <h2>1. What problem are we trying to solve?</h2>
+        <h2>1. Government Overview - DPDP Rules, 2025</h2>
+        <div class="overview-card">
+            <h3>DPDP Rules, 2025 Notified</h3>
+            <p class="overview-meta">
+                A Citizen-Centric Framework for Privacy Protection and Responsible Data Use -
+                Explanatory PIB Backgrounder (Published 17 November 2025; not the statutory Gazette)
+            </p>
+            <p>
+                The official PIB backgrounder reports that the DPDP Rules, 2025 were notified on 14 November 2025
+                after 6,915 consultation inputs across cities including Delhi, Mumbai, Guwahati, Kolkata, Hyderabad,
+                Bengaluru and Chennai. It summarises the framework's core principles, individual rights,
+                organisational responsibilities, breach notification and phased implementation.
+            </p>
+            <p>
+                <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190655&reg=48&lang=2" target="_blank" rel="noopener noreferrer">
+                    Read the Official PIB Backgrounder
+                </a>
+            </p>
+        </div>
+
+        <h2>2. Why This Project Exists</h2>
+        <div class="two-col-grid">
+            <div class="panel-box">
+                <h3>The Risk</h3>
+                <p>
+                    Customer support messages often contain PAN, Aadhaar, mobile numbers, UPI IDs and bank account
+                    information in ordinary English and Hinglish. Sending raw messages to external AI APIs exposes
+                    personal data unnecessarily outside the application boundary.
+                </p>
+            </div>
+            <div class="panel-box">
+                <h3>The DPDP Shield Approach</h3>
+                <p>
+                    The gateway validates incoming messages, scans the conversation, masks supported PII and forwards
+                    only masked messages to Groq. The returned AI response is also scanned before being sent back.
+                    Detection is limited to supported patterns and context rules.
+                </p>
+            </div>
+        </div>
+        <pre>Input:  "My PAN is ABCDE1234F and mobile is 9876543210."
+Masked: "My PAN is [PAN_1] and mobile is [PHONE_1]."  (sent to Groq)</pre>
+
+        <h2>3. Phased Commencement Timeline</h2>
         <p>
-            Customer support messages in India often contain sensitive identifiers such as PAN numbers, Aadhaar numbers,
-            mobile numbers, UPI IDs, and bank account numbers—frequently written in English or Hinglish.
-            When applications send those raw messages to external AI APIs, personal data leaves the organisation's
-            boundary unnecessarily. DPDP Shield detects and masks supported identifiers in both prompts and AI
-            responses.
+            <strong>Legal status checked: 29 December 2026.</strong>
+            The DPDP framework follows phased commencement. Some provisions have commenced, while other provisions
+            are scheduled for a later date.
+        </p>
+        <div class="timeline-grid">
+            <div class="timeline-item">
+                <div class="timeline-date">13 November 2025</div>
+                <div>
+                    The Gazette published the commencement notification G.S.R. 843(E) and the DPDP Rules, 2025.
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">13 November 2026</div>
+                <div>
+                    The one-year phase commenced, including the Consent Manager registration framework under
+                    Section 6(9) and Rule 4.
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">13 May 2027</div>
+                <div>
+                    The eighteen-month phase is scheduled to commence. It includes Section 8 of the DPDP Act and
+                    Rule 6 of the DPDP Rules.
+                </div>
+            </div>
+        </div>
+        <p>
+            Official sources:
+            <a href="https://www.meity.gov.in/static/uploads/2025/11/c56ceae6c383460ca69577428d36828b.pdf" target="_blank" rel="noopener noreferrer">Commencement Notification (G.S.R. 843(E))</a>
+            |
+            <a href="https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf" target="_blank" rel="noopener noreferrer">DPDP Rules, 2025</a>
+            |
+            <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2353332&lang=2&reg=48" target="_blank" rel="noopener noreferrer">Current Government Update (PIB)</a>
         </p>
 
-        <h2>2. Official government documents</h2>
-        <p>
-            <strong>Legal status checked: 28 December 2026.</strong>
-            Section 8 and Rule 6 are in the eighteen-month commencement group, which points to
-            <strong>13 May 2027</strong> from the 13 November 2025 Gazette publication date. They are not yet in force
-            as of 28 December 2026.
-        </p>
-
-        <div class="doc-section">
-            <h3>Document 1 — DPDP Act, 2023 (Section 8, printed page 7 in MeitY Gazette PDF)</h3>
-            <p>
-                Focuses on Section 8(1) (Data Fiduciary responsibility for Data Processors), Section 8(5) (reasonable
-                security safeguards), and Section 8(7) (erasure of personal data).
-            </p>
-            <p>
-                <a href="https://www.indiacode.nic.in/bitstream/123456789/22037/1/a2023-22.pdf" target="_blank" rel="noopener noreferrer">Open Official PDF (India Code)</a>
-                |
-                <a href="https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf" target="_blank" rel="noopener noreferrer">Open Official PDF (MeitY)</a>
-            </p>
-            <iframe
-                class="pdf-viewer"
-                src="/static/evidence/dpdp-act-2023.pdf#page=7"
-                title="DPDP Act, 2023 — Section 8">
-            </iframe>
-        </div>
-
-        <div class="doc-section">
-            <h3>Document 2 — DPDP Rules, 2025 (Rule 6, printed page 26)</h3>
-            <p>
-                Focuses on Rule 6(1)(a) (security measures including encryption, obfuscation, masking, and virtual
-                tokens) and Rule 6(1)(c) (logs, monitoring, and review).
-            </p>
-            <p>
-                <a href="https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf" target="_blank" rel="noopener noreferrer">Open Official PDF (DPDP Rules 2025)</a>
-            </p>
-            <iframe
-                class="pdf-viewer"
-                src="/static/evidence/dpdp-rules-2025.pdf#page=26"
-                title="DPDP Rules, 2025 — Rule 6">
-            </iframe>
-        </div>
-
-        <div class="doc-section">
-            <h3>Document 3 — Commencement Notification G.S.R. 843(E) (Page 2)</h3>
-            <p>
-                Sets out the phased commencement schedule from 13 November 2025. Clause (c) places Sections 7 to 10
-                (including Section 8) in the eighteen-month group, pointing to 13 May 2027.
-            </p>
-            <p>
-                <a href="https://www.meity.gov.in/static/uploads/2025/11/c56ceae6c383460ca69577428d36828b.pdf" target="_blank" rel="noopener noreferrer">Open Official PDF (G.S.R. 843(E))</a>
-            </p>
-            <iframe
-                class="pdf-viewer"
-                src="/static/evidence/commencement-notification-gsr-843e.pdf#page=2"
-                title="Commencement Notification G.S.R. 843(E)">
-            </iframe>
-        </div>
-
-        <h2>3. Connection between the law and DPDP Shield</h2>
+        <h2>4. Provision-to-Prototype Map</h2>
         <div class="table-wrap">
             <table>
                 <thead>
                     <tr>
                         <th>Legal provision</th>
+                        <th>Short legal excerpt or plain-English summary</th>
                         <th>What DPDP Shield demonstrates</th>
+                        <th>Limitation</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td>Section 8(1)</td>
-                        <td>Sends masked conversation text to the external AI provider.</td>
+                        <td><strong>Section 8(1)</strong></td>
+                        <td>The Data Fiduciary remains responsible for processing performed by it or on its behalf by a Data Processor.</td>
+                        <td>Demonstrates a controlled request path that masks supported information before sending it to Groq.</td>
+                        <td>Does not implement Data Fiduciary governance, processor contracts or contractual accountability.</td>
                     </tr>
                     <tr>
-                        <td>Section 8(5)</td>
-                        <td>Demonstrates PII detection, masking and fail-closed checks as technical safeguards.</td>
+                        <td><strong>Section 8(5)</strong></td>
+                        <td>Requires "reasonable security safeguards to prevent personal data breach".</td>
+                        <td>Request masking, response masking and fail-closed safety validation demonstrate a limited technical safeguard.</td>
+                        <td>Does not constitute a complete security programme or establish compliance with Section 8(5).</td>
                     </tr>
                     <tr>
-                        <td>Section 8(7)</td>
-                        <td>Supports deletion of local audit metadata; this is not a complete legal-erasure workflow.</td>
+                        <td><strong>Section 8(7)</strong></td>
+                        <td>Personal data must be erased in specified circumstances, subject to applicable legal retention requirements.</td>
+                        <td>Supports deletion of local audit metadata by request ID.</td>
+                        <td>Does not erase personal data from Groq or implement a complete legal erasure and retention workflow.</td>
                     </tr>
                     <tr>
-                        <td>Rule 6(1)(a)</td>
-                        <td>Demonstrates masking of supported identifiers.</td>
+                        <td><strong>Rule 6(1)(a)</strong></td>
+                        <td>Lists measures such as "encryption, obfuscation, masking or the use of virtual tokens".</td>
+                        <td>Demonstrates masking of supported identifiers before external AI processing.</td>
+                        <td>Does not implement every listed safeguard or establish compliance with Rule 6.</td>
                     </tr>
                     <tr>
-                        <td>Rule 6(1)(c)</td>
-                        <td>Maintains metadata-only audit records without storing raw prompts or responses.</td>
+                        <td><strong>Rule 6(1)(c)</strong></td>
+                        <td>Covers visibility through "logs, monitoring and review".</td>
+                        <td>SQLite audit system records request metadata, detection counts, status and timestamps.</td>
+                        <td>Not comprehensive security monitoring, unauthorised-access detection or a complete incident-review system.</td>
                     </tr>
                 </tbody>
             </table>
         </div>
+        <p class="notice">
+            This table explains the engineering relationship between selected legal provisions and this educational
+            prototype. It is not a legal compliance assessment.
+        </p>
 
-        <h2>4. Implemented gateway architecture</h2>
-        <div class="arch-flow">
-            <div class="arch-step">1. Client Request</div>
-            <div class="arch-arrow">-&gt;</div>
-            <div class="arch-step">2. API Auth &amp; Request Validation</div>
-            <div class="arch-arrow">-&gt;</div>
-            <div class="arch-step">3. PII Detection</div>
-            <div class="arch-arrow">-&gt;</div>
-            <div class="arch-step">4. Context &amp; Conflict Handling</div>
-            <div class="arch-arrow">-&gt;</div>
-            <div class="arch-step">5. Request Masking</div>
-            <div class="arch-arrow">-&gt;</div>
-            <div class="arch-step">6. Privacy Safety Validation</div>
-            <div class="arch-arrow">-&gt;</div>
-            <div class="arch-step">7. Groq AI Provider Receives Masked Messages</div>
-            <div class="arch-arrow">-&gt;</div>
-            <div class="arch-step">8. AI Response PII Scan &amp; Masking</div>
-            <div class="arch-arrow">-&gt;</div>
-            <div class="arch-step">9. Safe Response Returned to Client</div>
+        <h2>5. Official Source Reader</h2>
+        <div class="reader-layout">
+            <div class="doc-list" role="group" aria-label="Official Gazette documents">
+                <button type="button" class="doc-btn active" data-doc="dpdp_act" aria-pressed="true">
+                    DPDP Act, 2023
+                    <span class="doc-btn-meta">Section 8 - Printed page 7 (PDF page 7)</span>
+                </button>
+                <button type="button" class="doc-btn" data-doc="dpdp_rules" aria-pressed="false">
+                    DPDP Rules, 2025
+                    <span class="doc-btn-meta">Rule 6 - Printed page 26 (PDF page 26)</span>
+                </button>
+                <button type="button" class="doc-btn" data-doc="commencement" aria-pressed="false">
+                    Commencement Notification G.S.R. 843(E)
+                    <span class="doc-btn-meta">Clause (c) - Printed page 2 (PDF page 2)</span>
+                </button>
+            </div>
+
+            <div class="reader-preview">
+                <div class="reader-header">
+                    <h3 id="previewTitle">DPDP Act, 2023 - Section 8 (Printed page 7)</h3>
+                    <a id="openOfficialPdf" href="https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf#page=7" target="_blank" rel="noopener noreferrer">
+                        Open Official PDF (DPDP Act, 2023)
+                    </a>
+                </div>
+                <p id="previewSubtitle" class="overview-meta">
+                    MeitY Gazette PDF, page 7 - Data Fiduciary obligations, security safeguards, and erasure.
+                </p>
+                <iframe
+                    id="pdfViewer"
+                    class="pdf-viewer"
+                    src="/static/evidence/dpdp-act-2023.pdf#page=7"
+                    title="DPDP Act, 2023 - Section 8 (Printed page 7)">
+                </iframe>
+            </div>
+        </div>
+
+        <h2>6. How DPDP Shield Works</h2>
+        <div class="phases-grid">
+            <div class="phase-box">
+                <h3>Phase 1 - Ingress and Authentication</h3>
+                <ol>
+                    <li>Client request</li>
+                    <li>API-key authentication</li>
+                    <li>Request validation</li>
+                </ol>
+            </div>
+            <div class="phase-box">
+                <h3>Phase 2 - PII Protection</h3>
+                <ol>
+                    <li>Conversation scanning</li>
+                    <li>Context and conflict handling</li>
+                    <li>Masking</li>
+                    <li>Safety validation</li>
+                </ol>
+            </div>
+            <div class="phase-box">
+                <h3>Phase 3 - Provider and Safe Response</h3>
+                <ol>
+                    <li>Masked request sent to Groq</li>
+                    <li>AI response returned</li>
+                    <li>Response PII scan and masking</li>
+                    <li>Safe response to client</li>
+                </ol>
+            </div>
         </div>
 
         <div class="audit-box">
-            <strong>Separate Audit Component (SQLite):</strong> Connected to the gateway to record metadata only —
-            <code>request_id</code>, <code>domain</code>, <code>provider</code>, <code>detection_count</code>,
-            <code>response_detection_count</code>, <code>request_status</code>, <code>error_category</code>, and
-            UTC <code>created_at</code>. Raw prompts, AI responses, and PII values are never stored.
+            <strong>Separate Supporting Component - SQLite Audit Store:</strong> Connected to the gateway to record
+            metadata only: <code>request_id</code>, <code>domain</code>, <code>provider</code>,
+            <code>detection_count</code>, <code>response_detection_count</code>, <code>request_status</code>,
+            <code>error_category</code>, and UTC <code>created_at</code>. It does not store raw prompts, raw AI
+            responses or PII.
         </div>
     </div>
+
+    <script src="/static/evidence.js"></script>
 </body>
 </html>

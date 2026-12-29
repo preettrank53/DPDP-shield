@@ -21,11 +21,16 @@ def test_evidence_page_loads_with_sources_and_disclaimer():
     response = client.get("/evidence")
     assert response.status_code == 200
     assert "Why DPDP Shield?" in response.text
-    assert "Section 8" in response.text
-    assert "Rule 6" in response.text
+    assert "Government Overview - DPDP Rules, 2025" in response.text
+    assert "6,915 consultation inputs" in response.text
+    assert "29 December 2026" in response.text
+    assert "13 November 2026" in response.text
     assert "13 May 2027" in response.text
-    assert "28 December 2026" in response.text
-    assert "Groq AI Provider" in response.text
+    assert "Provision-to-Prototype Map" in response.text
+    assert "How DPDP Shield Works" in response.text
+    assert 'id="pdfViewer"' in response.text
+    assert response.text.count("<iframe") == 1
+    assert "Groq" in response.text
     assert "SQLite" in response.text
     assert "not legal advice" in response.text
 
@@ -33,6 +38,7 @@ def test_evidence_page_loads_with_sources_and_disclaimer():
 def test_static_css_js_and_evidence_pdfs_available():
     assert client.get("/static/style.css").status_code == 200
     assert client.get("/static/app.js").status_code == 200
+    assert client.get("/static/evidence.js").status_code == 200
     assert client.get("/static/evaluation.js").status_code == 200
     assert client.get("/static/evaluation-results.json").status_code == 200
     assert client.get("/static/evidence/dpdp-act-2023.pdf").status_code == 200
