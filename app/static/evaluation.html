@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Evaluation - DPDP Shield</title>
+    <title>Detection Evaluation - DPDP Shield</title>
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
     <div class="page-container">
         <h1>Detection Evaluation</h1>
-        <p class="subtitle">Evaluation V2 (1,000-message challenging synthetic benchmark) and V1 historical baseline</p>
+        <p class="subtitle">Results from a 1,000-message synthetic benchmark.</p>
 
         <nav>
             <a href="/">Scanner</a>
@@ -20,7 +20,7 @@
 
         <div id="evalError" class="error-box hidden"></div>
 
-        <h2>Evaluation V2 - Overall Results (1,000 Synthetic Messages)</h2>
+        <h2>Overall results</h2>
         <div class="metrics-grid">
             <div class="metric-box">
                 <div class="metric-label">Precision</div>
@@ -36,52 +36,31 @@
             </div>
         </div>
 
+        <h2>Dataset summary</h2>
+        <ul>
+            <li><strong>Messages evaluated:</strong> <span id="totalExamples">-</span></li>
+            <li><strong>Expected detections:</strong> <span id="totalExpected">-</span></li>
+            <li><strong>True positives:</strong> <span id="totalTp">-</span></li>
+            <li><strong>False positives:</strong> <span id="totalFp">-</span></li>
+            <li><strong>False negatives:</strong> <span id="totalFn">-</span></li>
+        </ul>
+
+        <h2>What the benchmark exposed</h2>
+        <ul>
+            <li><strong>UPI:</strong> 41 missed detections; recall 82.4%.</li>
+            <li><strong>Phone:</strong> 1 false positive caused by a 12-digit bank reference number.</li>
+        </ul>
+
+        <h2>Methodology</h2>
         <p>
-            <strong>Synthetic messages evaluated:</strong> <span id="totalExamples">-</span> |
-            <strong>Labelled detections:</strong> <span id="totalExpected">-</span> |
-            <strong>TP:</strong> <span id="totalTp">-</span> |
-            <strong>FP:</strong> <span id="totalFp">-</span> |
-            <strong>FN:</strong> <span id="totalFn">-</span>
+            Metrics use exact entity-type and character-span matching and are micro-averaged. The dataset contains
+            synthetic, programmatically labelled messages and does not establish real-world detection accuracy.
         </p>
 
-        <h2>Per-Entity Performance (Evaluation V2)</h2>
-        <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Entity</th>
-                        <th>Support</th>
-                        <th>Predicted</th>
-                        <th>TP</th>
-                        <th>FP</th>
-                        <th>FN</th>
-                        <th>Precision</th>
-                        <th>Recall</th>
-                        <th>F1</th>
-                    </tr>
-                </thead>
-                <tbody id="v2EntityBody"></tbody>
-            </table>
-        </div>
-
-        <h2>Evaluation V1 - Historical Baseline</h2>
-        <p>
-            <strong>V1 (<span id="v1Examples">150</span> synthetic messages, <span id="v1Expected">167</span> expected detections):</strong>
-            Precision <span id="v1Precision">-</span>,
-            Recall <span id="v1Recall">-</span>,
-            F1 <span id="v1F1">-</span>.
-            V1 used smaller, simpler synthetic templates and is preserved for historical comparison only.
-        </p>
-
-        <h2>Methodology and limitations</h2>
-        <p>
-            Results use exact <code>(entity_type, start, end)</code> span matching and micro-averaged precision,
-            recall, and F1 across four 250-message synthetic groups (normal, messy English/Hinglish, difficult
-            formatting, and negative examples). Separate name/location NER evaluation is not part of this dataset.
-        </p>
+        <h2>Limitation</h2>
         <p class="notice">
-            Detection may miss uncommon formats, unsupported UPI handles, unusual wording and personal information
-            outside tested patterns. Passing this benchmark does not guarantee real-world detection accuracy.
+            Uncommon formats, unsupported UPI handles and ambiguous numbers may still be missed or incorrectly
+            classified. PERSON and LOCATION NER were not evaluated in this benchmark.
         </p>
     </div>
 
