@@ -1,0 +1,253 @@
+{
+  "dataset_name": "evaluation_v3",
+  "dataset_version": "3.0",
+  "dataset_sha256": "5de4a06513e3314d5335f701d3ab7951efe4f4d2a8e3625a61737ef0cf263738",
+  "frozen_commit": "b2e54be",
+  "evaluation_date": "2026-12-29",
+  "annotation_method": "Hand-crafted synthetic scenario builders with programmatic exact-span assembly; not independently human-reviewed.",
+  "matching_policy": "Exact (entity_type, start, end) span match; micro-averaged.",
+  "total_examples": 300,
+  "total_expected_detections": 416,
+  "total_actual_detections": 416,
+  "overall": {
+    "tp": 410,
+    "fp": 6,
+    "fn": 6,
+    "precision": 0.9856,
+    "recall": 0.9856,
+    "f1": 0.9856
+  },
+  "per_type": {
+    "PAN": {
+      "support": 88,
+      "predicted": 88,
+      "tp": 88,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "AADHAAR": {
+      "support": 68,
+      "predicted": 68,
+      "tp": 68,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "POSSIBLE_AADHAAR": {
+      "support": 16,
+      "predicted": 22,
+      "tp": 16,
+      "fp": 6,
+      "fn": 0,
+      "precision": 0.7273,
+      "recall": 1.0,
+      "f1": 0.8421
+    },
+    "PHONE": {
+      "support": 100,
+      "predicted": 100,
+      "tp": 100,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "UPI": {
+      "support": 84,
+      "predicted": 78,
+      "tp": 78,
+      "fp": 0,
+      "fn": 6,
+      "precision": 1.0,
+      "recall": 0.9286,
+      "f1": 0.963
+    },
+    "BANK_ACCOUNT": {
+      "support": 60,
+      "predicted": 60,
+      "tp": 60,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "per_group": {
+    "normal": {
+      "total_examples": 60,
+      "support": 90,
+      "predicted": 90,
+      "tp": 90,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "hinglish_messy": {
+      "total_examples": 60,
+      "support": 90,
+      "predicted": 90,
+      "tp": 90,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "difficult_formatting": {
+      "total_examples": 60,
+      "support": 66,
+      "predicted": 60,
+      "tp": 60,
+      "fp": 0,
+      "fn": 6,
+      "precision": 1.0,
+      "recall": 0.9091,
+      "f1": 0.9524
+    },
+    "multi_pii_confusing_context": {
+      "total_examples": 60,
+      "support": 170,
+      "predicted": 170,
+      "tp": 170,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "negative": {
+      "total_examples": 60,
+      "support": 0,
+      "predicted": 6,
+      "tp": 0,
+      "fp": 6,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "false_positive_examples": [
+    {
+      "id": "v3_neg_004",
+      "group": "negative",
+      "entity_type": "POSSIBLE_AADHAAR",
+      "predicted_text": "917621325469",
+      "text": "Invoice Number: 917621325469 for INR 42,500 has been generated."
+    },
+    {
+      "id": "v3_neg_014",
+      "group": "negative",
+      "entity_type": "POSSIBLE_AADHAAR",
+      "predicted_text": "918797250301",
+      "text": "Invoice Number: 918797250301 for INR 42,500 has been generated."
+    },
+    {
+      "id": "v3_neg_024",
+      "group": "negative",
+      "entity_type": "POSSIBLE_AADHAAR",
+      "predicted_text": "918538507847",
+      "text": "Invoice Number: 918538507847 for INR 42,500 has been generated."
+    },
+    {
+      "id": "v3_neg_034",
+      "group": "negative",
+      "entity_type": "POSSIBLE_AADHAAR",
+      "predicted_text": "918138919542",
+      "text": "Invoice Number: 918138919542 for INR 42,500 has been generated."
+    },
+    {
+      "id": "v3_neg_044",
+      "group": "negative",
+      "entity_type": "POSSIBLE_AADHAAR",
+      "predicted_text": "917546398112",
+      "text": "Invoice Number: 917546398112 for INR 42,500 has been generated."
+    },
+    {
+      "id": "v3_neg_054",
+      "group": "negative",
+      "entity_type": "POSSIBLE_AADHAAR",
+      "predicted_text": "917967296139",
+      "text": "Invoice Number: 917967296139 for INR 42,500 has been generated."
+    }
+  ],
+  "false_negative_examples": [
+    {
+      "id": "v3_diff_005",
+      "group": "difficult_formatting",
+      "entity_type": "UPI",
+      "expected_text": "harish.v42@jio",
+      "text": "You can pay directly at harish.v42@jio anytime."
+    },
+    {
+      "id": "v3_diff_015",
+      "group": "difficult_formatting",
+      "entity_type": "UPI",
+      "expected_text": "manish.k31@federal",
+      "text": "You can pay directly at manish.k31@federal anytime."
+    },
+    {
+      "id": "v3_diff_025",
+      "group": "difficult_formatting",
+      "entity_type": "UPI",
+      "expected_text": "vikram9432@indus",
+      "text": "You can pay directly at vikram9432@indus anytime."
+    },
+    {
+      "id": "v3_diff_035",
+      "group": "difficult_formatting",
+      "entity_type": "UPI",
+      "expected_text": "diya_patel53@jio",
+      "text": "You can pay directly at diya_patel53@jio anytime."
+    },
+    {
+      "id": "v3_diff_045",
+      "group": "difficult_formatting",
+      "entity_type": "UPI",
+      "expected_text": "anjali.s97@jio",
+      "text": "You can pay directly at anjali.s97@jio anytime."
+    },
+    {
+      "id": "v3_diff_055",
+      "group": "difficult_formatting",
+      "entity_type": "UPI",
+      "expected_text": "tarun.b82@indus",
+      "text": "You can pay directly at tarun.b82@indus anytime."
+    }
+  ],
+  "comparison": {
+    "v1_historical_baseline": {
+      "messages": 150,
+      "tp": 167,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.994,
+      "recall": 1.0,
+      "f1": 0.997
+    },
+    "v2_regression_benchmark": {
+      "messages": 1000,
+      "tp": 1358,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "known_limitations": [
+    "Synthetic dataset assembled programmatically from scenario builders; not independently human-annotated.",
+    "Unlabelled UPI handles outside the 9-handle starter list remain undetected without nearby UPI context.",
+    "Does not evaluate PERSON or LOCATION NER (tested separately).",
+    "Does not establish real-world production accuracy."
+  ]
+}

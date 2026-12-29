@@ -51,7 +51,7 @@ def test_evaluation_page_loads_with_overall_metrics_and_limitations():
     assert 'id="overallPrecision"' in response.text
     assert 'id="overallRecall"' in response.text
     assert 'id="overallF1"' in response.text
-    assert "What the benchmark exposed" in response.text
+    assert "What V3 exposed" in response.text
     assert "Methodology" in response.text
     assert "Limitation" in response.text
 
